@@ -1,0 +1,546 @@
+# Copyright (C) 2026 Relevant AS
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Scroll Progress 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-scroll-progress\n"
+"Last-Translator: Relevant AS\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Language-Team: Ukrainian\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-21T13:20:05+01:00\n"
+"PO-Revision-Date: 2026-12-21 14:00+0100\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: wp-scroll-progress\n"
+
+#. Plugin Name of the plugin
+#: wp-scroll-progress.php
+#: includes/class-wp-scroll-progress-menu.php:25
+#: includes/class-wp-scroll-progress-menu.php:36
+msgid "WP Scroll Progress"
+msgstr "WP Scroll Progress"
+
+#. Description of the plugin
+#: wp-scroll-progress.php
+msgid "A vertical scroll progress line at the edge of the screen: points for the page's sections, a marker that goes down as the page is read, and a bar with the current section on phones."
+msgstr "Вертикальна лінія прогресу прокрутки біля краю екрана: точки для розділів сторінки, маркер, що спускається, поки сторінку читають, і панель з поточним розділом на телефонах."
+
+#. Author of the plugin
+#: wp-scroll-progress.php
+msgid "Relevant AS"
+msgstr "Relevant AS"
+
+#. Author URI of the plugin
+#: wp-scroll-progress.php
+msgid "https://relevant.no/"
+msgstr "https://relevant.no/"
+
+#: includes/class-wp-scroll-progress-color-picker.php:41
+msgid "Color picker"
+msgstr "Вибір кольору"
+
+#: includes/class-wp-scroll-progress-color-picker.php:42
+msgid "Color"
+msgstr "Колір"
+
+#: includes/class-wp-scroll-progress-color-picker.php:43
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: includes/class-wp-scroll-progress-color-picker.php:44
+msgid "Back to the color it had when opened"
+msgstr "Повернути колір, який був до відкриття"
+
+#: includes/class-wp-scroll-progress-color-picker.php:45
+msgid "Color value"
+msgstr "Значення кольору"
+
+#: includes/class-wp-scroll-progress-color-picker.php:46
+msgid "Color and brightness"
+msgstr "Колір і яскравість"
+
+#: includes/class-wp-scroll-progress-color-picker.php:47
+msgid "Hue"
+msgstr "Відтінок"
+
+#: includes/class-wp-scroll-progress-color-picker.php:48
+msgid "Opacity"
+msgstr "Непрозорість"
+
+#: includes/class-wp-scroll-progress-color-picker.php:49
+msgid "Default"
+msgstr "Типовий"
+
+#: includes/class-wp-scroll-progress-color-picker.php:50
+msgid "Back to the default color"
+msgstr "Повернути типовий колір"
+
+#: includes/class-wp-scroll-progress-color-picker.php:51
+msgid "Pick a color from the screen"
+msgstr "Взяти колір з екрана"
+
+#. translators: %s: the color's name (Line, Accent…).
+#: includes/class-wp-scroll-progress-fields.php:150
+msgid "%s: choose a color"
+msgstr "%s: вибрати колір"
+
+#: includes/class-wp-scroll-progress-frontend.php:83
+msgid "Sections of the page"
+msgstr "Розділи сторінки"
+
+#: includes/class-wp-scroll-progress-frontend.php:84
+msgid "All sections"
+msgstr "Усі розділи"
+
+#: includes/class-wp-scroll-progress-frontend.php:85
+#: views/whats-new-modal.php:24
+msgid "Close"
+msgstr "Закрити"
+
+#: includes/class-wp-scroll-progress-frontend.php:86
+msgid "Sections"
+msgstr "Розділи"
+
+#: includes/class-wp-scroll-progress-line-page.php:65
+msgid "The preview could not be loaded."
+msgstr "Не вдалося завантажити перегляд."
+
+#: includes/class-wp-scroll-progress-menu.php:26
+msgid "Scroll Progress"
+msgstr "Scroll Progress"
+
+#: includes/class-wp-scroll-progress-menu.php:37
+#: views/line-look.php:41
+#: views/line-page.php:22
+msgid "Line"
+msgstr "Лінія"
+
+#: includes/class-wp-scroll-progress-palette.php:66
+msgid "Primary color"
+msgstr "Основний колір"
+
+#: includes/class-wp-scroll-progress-palette.php:67
+msgid "Secondary color"
+msgstr "Додатковий колір"
+
+#: includes/class-wp-scroll-progress-palette.php:68
+msgid "Link color"
+msgstr "Колір посилань"
+
+#: includes/class-wp-scroll-progress-palette.php:109
+msgid "Black"
+msgstr "Чорний"
+
+#: includes/class-wp-scroll-progress-palette.php:110
+msgid "Dark gray"
+msgstr "Темно-сірий"
+
+#: includes/class-wp-scroll-progress-palette.php:111
+msgid "Gray"
+msgstr "Сірий"
+
+#: includes/class-wp-scroll-progress-palette.php:112
+msgid "Light gray"
+msgstr "Світло-сірий"
+
+#: includes/class-wp-scroll-progress-palette.php:113
+msgid "White"
+msgstr "Білий"
+
+#: includes/class-wp-scroll-progress-roles-page.php:39
+#: views/settings-page.php:16
+msgid "WP Scroll Progress settings"
+msgstr "Налаштування WP Scroll Progress"
+
+#: includes/class-wp-scroll-progress-roles-page.php:40
+msgid "Settings"
+msgstr "Налаштування"
+
+#: views/line-look.php:17
+msgid "Plumb"
+msgstr "Висок"
+
+#: views/line-look.php:18
+msgid "Drop"
+msgstr "Крапля"
+
+#: views/line-look.php:19
+msgid "Circle"
+msgstr "Коло"
+
+#: views/line-look.php:20
+msgid "Arrow"
+msgstr "Стрілка"
+
+#: views/line-look.php:21
+msgid "None"
+msgstr "Без маркера"
+
+#: views/line-look.php:25
+msgid "Look"
+msgstr "Вигляд"
+
+#: views/line-look.php:28
+msgid "Side"
+msgstr "Бік"
+
+#: views/line-look.php:33
+msgid "Left"
+msgstr "Ліворуч"
+
+#: views/line-look.php:34
+msgid "Right"
+msgstr "Праворуч"
+
+#: views/line-look.php:38
+msgid "From the edge"
+msgstr "Від краю"
+
+#: views/line-look.php:39
+msgid "Starts at"
+msgstr "Починається на"
+
+#: views/line-look.php:39
+msgid "Of the window's height, from the top."
+msgstr "Від висоти вікна, рахуючи згори."
+
+#: views/line-look.php:40
+msgid "Ends at"
+msgstr "Закінчується на"
+
+#: views/line-look.php:42
+msgid "Accent"
+msgstr "Акцент"
+
+#: views/line-look.php:42
+msgid "The part already read, the points passed and the marker."
+msgstr "Уже прочитана частина, пройдені точки й маркер."
+
+#: views/line-look.php:43
+msgid "Line width"
+msgstr "Товщина лінії"
+
+#: views/line-look.php:44
+msgid "Point size"
+msgstr "Розмір точок"
+
+#: views/line-look.php:47
+msgid "Marker"
+msgstr "Маркер"
+
+#: views/line-look.php:62
+msgid "Swing"
+msgstr "Гойдання"
+
+#: views/line-look.php:66
+msgid "How much the marker swings when the page scrolls. 0: not at all. Never for visitors who ask for less motion."
+msgstr "Наскільки маркер гойдається під час прокрутки. 0 — зовсім не гойдається. Для відвідувачів, які просять менше руху, — ніколи."
+
+#: views/line-look.php:70
+msgid "Names"
+msgstr "Назви"
+
+#: views/line-look.php:70
+msgid "Show a point's name on hover"
+msgstr "Показувати назву точки при наведенні"
+
+#: views/line-look.php:71
+msgid "Show the current section's name beside the marker"
+msgstr "Показувати назву поточного розділу біля маркера"
+
+#: views/line-page.php:16
+msgid "Scroll progress line"
+msgstr "Лінія прогресу прокрутки"
+
+#: views/line-page.php:22
+msgid "Show the line on the site"
+msgstr "Показувати лінію на сайті"
+
+#: views/line-page.php:28
+#: views/settings-page.php:63
+msgid "Save Changes"
+msgstr "Зберегти зміни"
+
+#: views/line-phone.php:16
+msgid "Narrow screens"
+msgstr "Вузькі екрани"
+
+#: views/line-phone.php:19
+msgid "Line from"
+msgstr "Лінія від"
+
+#: views/line-phone.php:23
+msgid "The window's width from which the line shows. Narrower windows (phones, tablets) get the bar."
+msgstr "Ширина вікна, з якої показується лінія. У вужчих вікнах (телефони, планшети) — панель."
+
+#: views/line-phone.php:26
+msgid "Bar"
+msgstr "Панель"
+
+#: views/line-phone.php:26
+msgid "Show a bar at the bottom: \"3/7 Section\", with all sections on a tap"
+msgstr "Показувати панель унизу: «3/7 Розділ», з усіма розділами за дотиком"
+
+#: views/line-phone.php:27
+msgid "Background"
+msgstr "Фон"
+
+#: views/line-phone.php:28
+msgid "Text"
+msgstr "Текст"
+
+#: views/line-point.php:19
+msgid "Name"
+msgstr "Назва"
+
+#: views/line-point.php:19
+msgid "Point name"
+msgstr "Назва точки"
+
+#: views/line-point.php:20
+msgid "Where it goes"
+msgstr "Куди веде"
+
+#: views/line-point.php:21
+msgid "Move up"
+msgstr "Вище"
+
+#: views/line-point.php:22
+msgid "Move down"
+msgstr "Нижче"
+
+#: views/line-point.php:23
+msgid "Remove the point"
+msgstr "Видалити точку"
+
+#: views/line-points.php:18
+msgid "Points"
+msgstr "Точки"
+
+#: views/line-points.php:21
+msgid "Find points"
+msgstr "Знаходити точки"
+
+#: views/line-points.php:26
+msgid "From the headings"
+msgstr "За заголовками"
+
+#: views/line-points.php:27
+msgid "From the sections"
+msgstr "За розділами"
+
+#: views/line-points.php:28
+msgid "Only the points below"
+msgstr "Лише точки нижче"
+
+#: views/line-points.php:33
+msgid "Sections: elements with data-scroll-progress=\"Name\", and <section> elements with an id and a heading."
+msgstr "Розділи: елементи з data-scroll-progress=\"Назва\" і елементи <section> з id та заголовком."
+
+#: views/line-points.php:37
+msgid "Headings"
+msgstr "Заголовки"
+
+#: views/line-points.php:44
+msgid "H2 and H3"
+msgstr "H2 і H3"
+
+#: views/line-points.php:50
+msgid "Look in"
+msgstr "Шукати в"
+
+#: views/line-points.php:54
+msgid "A CSS selector, such as .entry-content. Empty: the page's <main>. Headers, footers, menus and sidebars are always left out."
+msgstr "CSS-селектор, наприклад .entry-content. Порожньо — <main> сторінки. Шапка, підвал, меню й бічні панелі завжди пропускаються."
+
+#: views/line-points.php:60
+msgid "Your points"
+msgstr "Ваші точки"
+
+#: views/line-points.php:70
+msgid "Add a point"
+msgstr "Додати точку"
+
+#: views/line-points.php:71
+msgid "Where it goes: an anchor on the page (#prices), or a link (/contact/ or https://…). Links are shown below the line."
+msgstr "Куди веде: якір на сторінці (#prices) або посилання (/contact/ чи https://…). Посилання стоять під лінією."
+
+#: views/line-points.php:76
+msgid "Your points go"
+msgstr "Як ставити ваші точки"
+
+#: views/line-points.php:81
+msgid "With the found ones"
+msgstr "Разом зі знайденими"
+
+#: views/line-points.php:82
+msgid "Instead of them"
+msgstr "Замість них"
+
+#: views/line-points.php:88
+msgid "On the line"
+msgstr "На лінії"
+
+#: views/line-points.php:93
+msgid "As on the page"
+msgstr "Як на сторінці"
+
+#: views/line-points.php:94
+msgid "Evenly"
+msgstr "Рівномірно"
+
+#: views/line-points.php:97
+msgid "As on the page: a point is as far down the line as its section is down the page."
+msgstr "Як на сторінці: точка стоїть на лінії так само низько, як її розділ на сторінці."
+
+#: views/line-preview.php:12
+#: views/line-preview.php:14
+#: views/preview-page.php:33
+msgid "Preview"
+msgstr "Перегляд"
+
+#: views/line-preview.php:16
+msgid "Desktop"
+msgstr "Комп'ютер"
+
+#: views/line-preview.php:17
+msgid "Phone"
+msgstr "Телефон"
+
+#: views/line-preview.php:21
+msgid "Preview of the line on a sample page"
+msgstr "Перегляд лінії на зразковій сторінці"
+
+#: views/line-preview.php:24
+msgid "A sample page, with the settings as they are now (not saved yet). Scroll it to see the line move. Your points show here only if their anchor is on the sample page."
+msgstr "Зразкова сторінка з налаштуваннями, як вони є зараз (ще не збережені). Прокрутіть її, щоб побачити рух лінії. Ваші точки видно тут, лише якщо їхній якір є на зразковій сторінці."
+
+#: views/line-where.php:16
+msgid "Where"
+msgstr "Де"
+
+#: views/line-where.php:19
+msgid "Show on"
+msgstr "Показувати"
+
+#: views/line-where.php:24
+msgid "Every page"
+msgstr "На всіх сторінках"
+
+#: views/line-where.php:25
+msgid "Single posts of these types"
+msgstr "На окремих записах цих типів"
+
+#: views/line-where.php:28
+msgid "The line also needs at least two points on the page: without them it does not show."
+msgstr "Лінії також потрібні щонайменше дві точки на сторінці: без них вона не показується."
+
+#: views/line-where.php:31
+msgid "Types"
+msgstr "Типи"
+
+#: views/line-where.php:36
+msgid "Never on"
+msgstr "Ніколи на"
+
+#: views/line-where.php:40
+msgid "IDs of posts or pages, separated by commas."
+msgstr "ID записів або сторінок через кому."
+
+#: views/preview-page.php:20
+msgid "Introduction"
+msgstr "Вступ"
+
+#: views/preview-page.php:21
+msgid "About us"
+msgstr "Про нас"
+
+#: views/preview-page.php:22
+msgid "Services"
+msgstr "Послуги"
+
+#: views/preview-page.php:23
+msgid "Prices"
+msgstr "Ціни"
+
+#: views/preview-page.php:24
+msgid "Reviews"
+msgstr "Відгуки"
+
+#: views/preview-page.php:25
+msgid "Contact"
+msgstr "Контакти"
+
+#: views/preview-page.php:55
+msgid "Sample page"
+msgstr "Зразкова сторінка"
+
+#: views/preview-page.php:56
+msgid "How the line looks on a page"
+msgstr "Як лінія виглядає на сторінці"
+
+#: views/preview-page.php:65
+msgid "More details"
+msgstr "Докладніше"
+
+#: views/preview-page.php:74
+msgid "Footer"
+msgstr "Підвал"
+
+#: views/preview-page.php:81
+msgid "The line is switched off."
+msgstr "Лінію вимкнено."
+
+#: views/settings-page.php:20
+msgid "Language"
+msgstr "Мова"
+
+#: views/settings-page.php:22
+msgid "The plugin's language"
+msgstr "Мова плагіна"
+
+#: views/settings-page.php:29
+msgid "For the plugin's pages and the line's texts on the site, whatever the language of WordPress."
+msgstr "Для сторінок плагіна й текстів лінії на сайті, незалежно від мови WordPress."
+
+#: views/settings-page.php:30
+#: views/settings-page.php:36
+msgid "Access"
+msgstr "Доступ"
+
+#: views/settings-page.php:31
+msgid "Roles that may change the scroll progress line: how it looks and its points. Administrators always have access, and only they open this page."
+msgstr "Ролі, які можуть змінювати лінію прогресу: її вигляд і точки. Адміністратори мають доступ завжди, і лише вони відкривають цю сторінку."
+
+#: views/settings-page.php:35
+msgid "Role"
+msgstr "Роль"
+
+#: views/settings-page.php:49
+msgid "always"
+msgstr "завжди"
+
+#. translators: %s: plugin version.
+#: views/whats-new-modal.php:21
+msgid "What's new in WP Scroll Progress %s"
+msgstr "Що нового в WP Scroll Progress %s"
+
+#: views/whats-new-modal.php:41
+msgid "All releases"
+msgstr "Усі випуски"
+
+#: views/whats-new-modal.php:42
+msgid "Got it"
+msgstr "Зрозуміло"
+
+#. translators: %s: plugin version.
+#: views/whats-new-notice.php:16
+msgid "WP Scroll Progress has been updated to %s."
+msgstr "WP Scroll Progress оновлено до версії %s."
+
+#: views/whats-new-notice.php:18
+msgid "See what's new"
+msgstr "Що нового"

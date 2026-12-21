@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			foreach ( array( 'line-points', 'line-where', 'line-look', 'line-phone' ) as $wpsp_part ) {
 				wp_scroll_progress_view( $wpsp_part, array( 'settings' => $settings ) );
 			}
-			submit_button();
+			submit_button( __( 'Save Changes', 'wp-scroll-progress' ) );
 			?>
 		</form>
 		<?php wp_scroll_progress_view( 'line-preview' ); ?>

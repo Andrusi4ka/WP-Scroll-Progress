@@ -159,3 +159,24 @@ test( 'Saved as set; leaving with changes asks first', async ( { page } ) => {
 	await page.goto( '/wp-admin/', { timeout: 3000 } ).catch( () => {} );
 	expect( asked ).toBe( true );
 } );
+
+test( 'Settings → Language: the plugin in Ukrainian, then back in English', async ( { page } ) => {
+	const choose = async ( code ) => {
+		await page.goto( '/wp-admin/admin.php?page=wp-scroll-progress-settings' );
+		await page.selectOption( '#wpsp-language', code );
+		await page.locator( '#submit' ).click();
+		await expect( page.locator( '#setting-error-settings_updated' ) ).toBeVisible();
+	};
+	await choose( 'uk' );
+	try {
+		await expect( page.locator( '.wpsp-settings h1' ) ).toHaveText( 'Налаштування WP Scroll Progress' );
+		await expect( page.locator( '#adminmenu .wp-submenu a[href$="page=wp-scroll-progress"]' ) ).toHaveText( 'Лінія' );
+		await open( page );
+		await expect( page.locator( '.wpsp-line h1' ) ).toHaveText( 'Лінія прогресу прокрутки' );
+		await expect( page.locator( '.wpsp-points__add' ) ).toHaveText( 'Додати точку' );
+		expect( await preview( page ).locator( 'main h2' ).first().textContent() ).toBe( 'Вступ' );
+	} finally {
+		await choose( 'en' );
+	}
+	await expect( page.locator( '.wpsp-settings h1' ) ).toHaveText( 'WP Scroll Progress settings' );
+} );

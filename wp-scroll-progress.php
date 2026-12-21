@@ -48,6 +48,7 @@ require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-palette
 require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-color-picker.php';
 require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-line-page.php';
 require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-preview.php';
+require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-language.php';
 
 add_action(
 	'init',
@@ -65,6 +66,7 @@ WP_Scroll_Progress_Updates::init();
 WP_Scroll_Progress_Frontend::init();
 WP_Scroll_Progress_Line_Page::init();
 WP_Scroll_Progress_Preview::init();
+WP_Scroll_Progress_Language::init();
 
 // Reports to Relevant (beacon/README.md): never on the site's own pages.
 Relevant_Beacon_Loader::plugin( 'wp-scroll-progress', __FILE__, 'WP Scroll Progress', WP_Scroll_Progress_Roles::ACCESS, 'Andrusi4ka/WP-Scroll-Progress' );
