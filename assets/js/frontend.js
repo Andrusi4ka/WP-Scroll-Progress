@@ -44,9 +44,11 @@
 		}
 		event.preventDefault();
 		point.el.scrollIntoView( { behavior: still ? 'auto' : 'smooth', block: 'start' } );
-		if ( window.history && window.history.replaceState ) {
+		// The address shows the section; a page that cannot change its
+		// address (the admin's preview) just goes there.
+		try {
 			window.history.replaceState( null, '', point.href );
-		}
+		} catch ( e ) {}
 		if ( ! point.el.hasAttribute( 'tabindex' ) ) {
 			point.el.setAttribute( 'tabindex', '-1' );
 		}

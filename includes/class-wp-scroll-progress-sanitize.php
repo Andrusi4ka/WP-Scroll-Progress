@@ -47,8 +47,48 @@ class WP_Scroll_Progress_Sanitize {
 				return self::selector( $value );
 			case 'points':
 				return self::points( $value );
+			case 'types':
+				return self::types( $value );
+			case 'ids':
+				return self::ids( $value );
 		}
 		return $field['default'];
+	}
+
+	/**
+	 * Post types the line may go on: only public ones that exist.
+	 *
+	 * @param mixed $value Posted: names.
+	 * @return string[]
+	 */
+	public static function types( $value ) {
+		$public = get_post_types( array( 'public' => true ) );
+		$clean  = array();
+		foreach ( is_array( $value ) ? $value : array() as $type ) {
+			if ( is_string( $type ) && isset( $public[ $type ] ) && ! in_array( $type, $clean, true ) ) {
+				$clean[] = $type;
+			}
+		}
+		return $clean;
+	}
+
+	/**
+	 * Post IDs: a list, or text with commas or spaces ("12, 40 7").
+	 *
+	 * @param mixed $value Posted.
+	 * @return int[] Positive, each once, at most 200.
+	 */
+	public static function ids( $value ) {
+		if ( is_string( $value ) ) {
+			$value = preg_split( '/[\s,]+/', $value, -1, PREG_SPLIT_NO_EMPTY );
+		}
+		$clean = array();
+		foreach ( is_array( $value ) ? $value : array() as $id ) {
+			if ( is_scalar( $id ) && ctype_digit( (string) $id ) && (int) $id > 0 ) {
+				$clean[] = (int) $id;
+			}
+		}
+		return array_slice( array_values( array_unique( $clean ) ), 0, 200 );
 	}
 
 	/**

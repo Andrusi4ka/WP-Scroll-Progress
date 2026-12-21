@@ -20,12 +20,13 @@ class WP_Scroll_Progress_Settings {
 	/**
 	 * Every field: type, default and what is allowed. Types: bool; choice
 	 * (one of `choices`); int (`min` … `max`); color (hex or rgb[a]);
-	 * selector (CSS, for the area); points (the list typed by hand).
+	 * selector (CSS, for the area); points (the list typed by hand); types
+	 * (public post types); ids (post IDs).
 	 *
 	 * @return array name => field
 	 */
 	public static function fields() {
-		return array_merge( self::point_fields(), self::look_fields(), self::phone_fields() );
+		return array_merge( self::point_fields(), self::where_fields(), self::look_fields(), self::phone_fields() );
 	}
 
 	/**
@@ -44,6 +45,19 @@ class WP_Scroll_Progress_Settings {
 			'manual'    => array( 'type' => 'choice', 'default' => 'add', 'choices' => array( 'add', 'replace' ) ),
 			// Where on the line: as far down as on the page, or evenly.
 			'placement' => array( 'type' => 'choice', 'default' => 'proportional', 'choices' => array( 'proportional', 'even' ) ),
+		);
+	}
+
+	/**
+	 * @return array On which pages the line goes.
+	 */
+	private static function where_fields() {
+		return array(
+			// all: every page of the site; singular: single posts and pages of the chosen types.
+			'show_on'    => array( 'type' => 'choice', 'default' => 'all', 'choices' => array( 'all', 'singular' ) ),
+			'post_types' => array( 'type' => 'types', 'default' => array( 'page' ) ),
+			// Never on these (posts, pages: their IDs).
+			'exclude'    => array( 'type' => 'ids', 'default' => array() ),
 		);
 	}
 

@@ -72,9 +72,6 @@ class WP_Scroll_Progress_Menu {
 	}
 
 	public static function render() {
-		if ( ! current_user_can( WP_Scroll_Progress_Roles::ACCESS ) ) {
-			return;
-		}
-		wp_scroll_progress_view( 'line-page' );
+		WP_Scroll_Progress_Line_Page::render();
 	}
 }

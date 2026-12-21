@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T12:36:25+01:00\n"
+"POT-Creation-Date: 2026-12-21T12:57:36+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: wp-scroll-progress\n"
@@ -36,21 +36,74 @@ msgstr ""
 msgid "https://relevant.no/"
 msgstr ""
 
-#: includes/class-wp-scroll-progress-frontend.php:62
+#: includes/class-wp-scroll-progress-color-picker.php:41
+msgid "Color picker"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-color-picker.php:42
+msgid "Color"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-color-picker.php:43
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-color-picker.php:44
+msgid "Back to the color it had when opened"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-color-picker.php:45
+msgid "Color value"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-color-picker.php:46
+msgid "Color and brightness"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-color-picker.php:47
+msgid "Hue"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-color-picker.php:48
+msgid "Opacity"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-color-picker.php:49
+msgid "Default"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-color-picker.php:50
+msgid "Back to the default color"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-color-picker.php:51
+msgid "Pick a color from the screen"
+msgstr ""
+
+#. translators: %s: the color's name (Line, Accent…).
+#: includes/class-wp-scroll-progress-fields.php:150
+msgid "%s: choose a color"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-frontend.php:83
 msgid "Sections of the page"
 msgstr ""
 
-#: includes/class-wp-scroll-progress-frontend.php:63
+#: includes/class-wp-scroll-progress-frontend.php:84
 msgid "All sections"
 msgstr ""
 
-#: includes/class-wp-scroll-progress-frontend.php:64
+#: includes/class-wp-scroll-progress-frontend.php:85
 #: views/whats-new-modal.php:24
 msgid "Close"
 msgstr ""
 
-#: includes/class-wp-scroll-progress-frontend.php:65
+#: includes/class-wp-scroll-progress-frontend.php:86
 msgid "Sections"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-line-page.php:65
+msgid "The preview could not be loaded."
 msgstr ""
 
 #: includes/class-wp-scroll-progress-menu.php:26
@@ -58,7 +111,41 @@ msgid "Scroll Progress"
 msgstr ""
 
 #: includes/class-wp-scroll-progress-menu.php:37
+#: views/line-look.php:41
+#: views/line-page.php:22
 msgid "Line"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-palette.php:66
+msgid "Primary color"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-palette.php:67
+msgid "Secondary color"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-palette.php:68
+msgid "Link color"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-palette.php:109
+msgid "Black"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-palette.php:110
+msgid "Dark gray"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-palette.php:111
+msgid "Gray"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-palette.php:112
+msgid "Light gray"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-palette.php:113
+msgid "White"
 msgstr ""
 
 #: includes/class-wp-scroll-progress-roles-page.php:39
@@ -70,12 +157,334 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: views/line-page.php:14
+#: views/line-look.php:17
+msgid "Plumb"
+msgstr ""
+
+#: views/line-look.php:18
+msgid "Drop"
+msgstr ""
+
+#: views/line-look.php:19
+msgid "Circle"
+msgstr ""
+
+#: views/line-look.php:20
+msgid "Arrow"
+msgstr ""
+
+#: views/line-look.php:21
+msgid "None"
+msgstr ""
+
+#: views/line-look.php:25
+msgid "Look"
+msgstr ""
+
+#: views/line-look.php:28
+msgid "Side"
+msgstr ""
+
+#: views/line-look.php:33
+msgid "Left"
+msgstr ""
+
+#: views/line-look.php:34
+msgid "Right"
+msgstr ""
+
+#: views/line-look.php:38
+msgid "From the edge"
+msgstr ""
+
+#: views/line-look.php:39
+msgid "Starts at"
+msgstr ""
+
+#: views/line-look.php:39
+msgid "Of the window's height, from the top."
+msgstr ""
+
+#: views/line-look.php:40
+msgid "Ends at"
+msgstr ""
+
+#: views/line-look.php:42
+msgid "Accent"
+msgstr ""
+
+#: views/line-look.php:42
+msgid "The part already read, the points passed and the marker."
+msgstr ""
+
+#: views/line-look.php:43
+msgid "Line width"
+msgstr ""
+
+#: views/line-look.php:44
+msgid "Point size"
+msgstr ""
+
+#: views/line-look.php:47
+msgid "Marker"
+msgstr ""
+
+#: views/line-look.php:62
+msgid "Swing"
+msgstr ""
+
+#: views/line-look.php:66
+msgid "How much the marker swings when the page scrolls. 0: not at all. Never for visitors who ask for less motion."
+msgstr ""
+
+#: views/line-look.php:70
+msgid "Names"
+msgstr ""
+
+#: views/line-look.php:70
+msgid "Show a point's name on hover"
+msgstr ""
+
+#: views/line-look.php:71
+msgid "Show the current section's name beside the marker"
+msgstr ""
+
+#: views/line-page.php:16
 msgid "Scroll progress line"
 msgstr ""
 
-#: views/line-page.php:15
-msgid "The line's look and its points will be set here."
+#: views/line-page.php:22
+msgid "Show the line on the site"
+msgstr ""
+
+#: views/line-phone.php:16
+msgid "Narrow screens"
+msgstr ""
+
+#: views/line-phone.php:19
+msgid "Line from"
+msgstr ""
+
+#: views/line-phone.php:23
+msgid "The window's width from which the line shows. Narrower windows (phones, tablets) get the bar."
+msgstr ""
+
+#: views/line-phone.php:26
+msgid "Bar"
+msgstr ""
+
+#: views/line-phone.php:26
+msgid "Show a bar at the bottom: \"3/7 Section\", with all sections on a tap"
+msgstr ""
+
+#: views/line-phone.php:27
+msgid "Background"
+msgstr ""
+
+#: views/line-phone.php:28
+msgid "Text"
+msgstr ""
+
+#: views/line-point.php:19
+msgid "Name"
+msgstr ""
+
+#: views/line-point.php:19
+msgid "Point name"
+msgstr ""
+
+#: views/line-point.php:20
+msgid "Where it goes"
+msgstr ""
+
+#: views/line-point.php:21
+msgid "Move up"
+msgstr ""
+
+#: views/line-point.php:22
+msgid "Move down"
+msgstr ""
+
+#: views/line-point.php:23
+msgid "Remove the point"
+msgstr ""
+
+#: views/line-points.php:18
+msgid "Points"
+msgstr ""
+
+#: views/line-points.php:21
+msgid "Find points"
+msgstr ""
+
+#: views/line-points.php:26
+msgid "From the headings"
+msgstr ""
+
+#: views/line-points.php:27
+msgid "From the sections"
+msgstr ""
+
+#: views/line-points.php:28
+msgid "Only the points below"
+msgstr ""
+
+#: views/line-points.php:33
+msgid "Sections: elements with data-scroll-progress=\"Name\", and <section> elements with an id and a heading."
+msgstr ""
+
+#: views/line-points.php:37
+msgid "Headings"
+msgstr ""
+
+#: views/line-points.php:44
+msgid "H2 and H3"
+msgstr ""
+
+#: views/line-points.php:50
+msgid "Look in"
+msgstr ""
+
+#: views/line-points.php:54
+msgid "A CSS selector, such as .entry-content. Empty: the page's <main>. Headers, footers, menus and sidebars are always left out."
+msgstr ""
+
+#: views/line-points.php:60
+msgid "Your points"
+msgstr ""
+
+#: views/line-points.php:70
+msgid "Add a point"
+msgstr ""
+
+#: views/line-points.php:71
+msgid "Where it goes: an anchor on the page (#prices), or a link (/contact/ or https://…). Links are shown below the line."
+msgstr ""
+
+#: views/line-points.php:76
+msgid "Your points go"
+msgstr ""
+
+#: views/line-points.php:81
+msgid "With the found ones"
+msgstr ""
+
+#: views/line-points.php:82
+msgid "Instead of them"
+msgstr ""
+
+#: views/line-points.php:88
+msgid "On the line"
+msgstr ""
+
+#: views/line-points.php:93
+msgid "As on the page"
+msgstr ""
+
+#: views/line-points.php:94
+msgid "Evenly"
+msgstr ""
+
+#: views/line-points.php:97
+msgid "As on the page: a point is as far down the line as its section is down the page."
+msgstr ""
+
+#: views/line-preview.php:12
+#: views/line-preview.php:14
+#: views/preview-page.php:33
+msgid "Preview"
+msgstr ""
+
+#: views/line-preview.php:16
+msgid "Desktop"
+msgstr ""
+
+#: views/line-preview.php:17
+msgid "Phone"
+msgstr ""
+
+#: views/line-preview.php:21
+msgid "Preview of the line on a sample page"
+msgstr ""
+
+#: views/line-preview.php:24
+msgid "A sample page, with the settings as they are now (not saved yet). Scroll it to see the line move. Your points show here only if their anchor is on the sample page."
+msgstr ""
+
+#: views/line-where.php:16
+msgid "Where"
+msgstr ""
+
+#: views/line-where.php:19
+msgid "Show on"
+msgstr ""
+
+#: views/line-where.php:24
+msgid "Every page"
+msgstr ""
+
+#: views/line-where.php:25
+msgid "Single posts of these types"
+msgstr ""
+
+#: views/line-where.php:28
+msgid "The line also needs at least two points on the page: without them it does not show."
+msgstr ""
+
+#: views/line-where.php:31
+msgid "Types"
+msgstr ""
+
+#: views/line-where.php:36
+msgid "Never on"
+msgstr ""
+
+#: views/line-where.php:40
+msgid "IDs of posts or pages, separated by commas."
+msgstr ""
+
+#: views/preview-page.php:20
+msgid "Introduction"
+msgstr ""
+
+#: views/preview-page.php:21
+msgid "About us"
+msgstr ""
+
+#: views/preview-page.php:22
+msgid "Services"
+msgstr ""
+
+#: views/preview-page.php:23
+msgid "Prices"
+msgstr ""
+
+#: views/preview-page.php:24
+msgid "Reviews"
+msgstr ""
+
+#: views/preview-page.php:25
+msgid "Contact"
+msgstr ""
+
+#: views/preview-page.php:55
+msgid "Sample page"
+msgstr ""
+
+#: views/preview-page.php:56
+msgid "How the line looks on a page"
+msgstr ""
+
+#: views/preview-page.php:65
+msgid "More details"
+msgstr ""
+
+#: views/preview-page.php:74
+msgid "Footer"
+msgstr ""
+
+#: views/preview-page.php:81
+msgid "The line is switched off."
 msgstr ""
 
 #: views/settings-page.php:20

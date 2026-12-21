@@ -88,4 +88,18 @@ class Test_WP_Scroll_Progress_Settings extends WP_Scroll_Progress_TestCase {
 		$this->assertCount( WP_Scroll_Progress_Settings::MAX_POINTS, $clean );
 		$this->assertSame( 80, mb_strlen( $clean[0]['label'] ) );
 	}
+
+	public function test_post_types_only_public_ones_that_exist() {
+		register_post_type( 'wpsp_hidden', array( 'public' => false ) );
+		$this->assertSame( array( 'page', 'post' ), WP_Scroll_Progress_Sanitize::types( array( 'page', 'post', 'page', 'wpsp_hidden', 'nope', array( 'x' ), '' ) ) );
+		$this->assertSame( array(), WP_Scroll_Progress_Sanitize::types( 'page' ) );
+		unregister_post_type( 'wpsp_hidden' );
+	}
+
+	public function test_ids_from_a_list_or_text() {
+		$this->assertSame( array( 12, 40, 7 ), WP_Scroll_Progress_Sanitize::ids( ' 12, 40 7,,12 ' ) );
+		$this->assertSame( array( 3 ), WP_Scroll_Progress_Sanitize::ids( array( '3', -1, 0, '2a', 1.5, array( 4 ) ) ) );
+		$this->assertSame( array(), WP_Scroll_Progress_Sanitize::ids( null ) );
+		$this->assertCount( 200, WP_Scroll_Progress_Sanitize::ids( range( 1, 300 ) ) );
+	}
 }

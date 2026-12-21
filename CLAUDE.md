@@ -51,10 +51,15 @@ Relevant AS | View details | Check for updates» (тому **немає** `Plugi
   `roles` (доступ), `menu` (меню й сторінка Line), `roles-page`
   (Settings), `unsaved`, `changelog`, `whats-new`, `updates`, `settings`
   (поля лінії, `fields()`, одна опція `wp_scroll_progress_line`), `sanitize`
-  (очищення за типом поля), `frontend` (файли й налаштування для сайту).
+  (очищення за типом поля), `frontend` (файли й налаштування для сайту),
+  `line-page` (сторінка Line: збереження, файли), `fields` (поля сторінки),
+  `preview` (AJAX прев'ю), `color-picker` і `palette` (Pickr у `vendor/pickr`).
   Помічники — `includes/functions.php` (`wp_scroll_progress_view()`,
   `…_enqueue_style()`, `…_enqueue_script()`).
-- Розмітка сторінок — `views/*.php`; стилі й скрипти — `assets/`.
+- Розмітка сторінок — `views/*.php` (Line: `line-page` + `line-points`, `line-point`,
+  `line-where`, `line-look`, `line-phone`, `line-preview`; прев'ю — `preview-page`);
+  стилі й скрипти — `assets/` (адмінка Line: `line-page.js`, `preview.js`,
+  `color-picker.js`; у iframe прев'ю — `preview-frame.js`).
 - Сайт: `assets/js/points.js` (точки) → `marker.js` (маркер, гойдання) →
   `line.js` (лінія) → `bar.js` (панель на телефоні) → `frontend.js` (запуск);
   порядок — `WP_Scroll_Progress_Frontend::SCRIPTS`, спільне — `window.wpScrollProgress`,
@@ -81,7 +86,8 @@ Relevant AS | View details | Check for updates» (тому **немає** `Plugi
 ## Тести
 
 `tests/README.md`; у браузері — `tests/browser/README.md` (`npx playwright test`,
-сторінка `fixture.php`, випадки `cases.php`). База лише для тестів `wp_scroll_progress_tests`.
+сторінка `fixture.php`, випадки `cases.php`; адмінка — `admin.spec.js`, вхід через
+`wp.php` лише з командного рядка, `WP_SCROLL_PROGRESS_PHP=<php.exe>`). База лише для тестів `wp_scroll_progress_tests`.
 На роботі: `WP_CORE_DIR=<копія ядра без wp-content> WP_TESTS_DB_HOST=127.0.1.13
 C:/OSPanel/modules/PHP-8.3/php.exe -d display_startup_errors=0 tests/vendor/bin/phpunit`
 (і `PHP-7.4/php.exe`). Composer на роботі немає: `tests/vendor` скопійовано

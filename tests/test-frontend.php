@@ -65,4 +65,37 @@ class Test_WP_Scroll_Progress_Frontend extends WP_Scroll_Progress_TestCase {
 		$this->assertStringContainsString( "0 !== strpos( \$wpsp_remote, '127.' )", $fixture );
 		$this->assertMatchesRegularExpression( '#^/tests\s+export-ignore#m', (string) file_get_contents( WP_SCROLL_PROGRESS_DIR . '.gitattributes' ) );
 	}
+
+	public function test_only_on_single_posts_of_the_chosen_types() {
+		$page     = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		$post     = self::factory()->post->create();
+		$settings = array_merge( WP_Scroll_Progress_Settings::defaults(), array( 'show_on' => 'singular', 'post_types' => array( 'page' ) ) );
+
+		$this->go_to( get_permalink( $page ) );
+		$this->assertTrue( WP_Scroll_Progress_Frontend::shows( $settings ) );
+		$this->go_to( get_permalink( $post ) );
+		$this->assertFalse( WP_Scroll_Progress_Frontend::shows( $settings ) );
+		$this->go_to( home_url( '/' ) );
+		$this->assertFalse( WP_Scroll_Progress_Frontend::shows( $settings ), 'the blog home is not a single post' );
+
+		$settings['post_types'] = array();
+		$this->go_to( get_permalink( $page ) );
+		$this->assertFalse( WP_Scroll_Progress_Frontend::shows( $settings ), 'no types chosen: nowhere' );
+	}
+
+	public function test_never_on_an_excluded_page_and_everywhere_else() {
+		$page     = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		$settings = array_merge( WP_Scroll_Progress_Settings::defaults(), array( 'exclude' => array( $page ) ) );
+		$this->go_to( get_permalink( $page ) );
+		$this->assertFalse( WP_Scroll_Progress_Frontend::shows( $settings ) );
+		$this->go_to( home_url( '/' ) );
+		$this->assertTrue( WP_Scroll_Progress_Frontend::shows( $settings ) );
+	}
+
+	public function test_the_script_gets_no_where_settings() {
+		$config = json_decode( WP_Scroll_Progress_Frontend::config_json( WP_Scroll_Progress_Settings::defaults() ), true );
+		foreach ( array( 'show_on', 'post_types', 'exclude' ) as $key ) {
+			$this->assertArrayNotHasKey( $key, $config );
+		}
+	}
 }
