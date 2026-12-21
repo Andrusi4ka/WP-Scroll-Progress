@@ -1,0 +1,25 @@
+/* WP Scroll Progress: the plugin's admin pages (Line, Settings). */
+
+/* Settings: the roles with access. */
+.wpsp-settings__roles {
+	max-width: 520px;
+}
+
+.wpsp-settings__roles th[scope="row"] {
+	font-weight: 400;
+}
+
+.wpsp-settings__check {
+	width: 90px;
+	text-align: center !important;
+}
+
+/* Administrators: always, their box greyed. */
+.wpsp-settings__always {
+	margin-left: 6px;
+	padding: 1px 6px;
+	border-radius: 4px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 11px;
+}

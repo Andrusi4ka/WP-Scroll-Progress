@@ -1,0 +1,105 @@
+# Copyright (C) 2026 Relevant AS
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Scroll Progress 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-scroll-progress\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-21T12:14:15+01:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: wp-scroll-progress\n"
+
+#. Plugin Name of the plugin
+#: wp-scroll-progress.php
+#: includes/class-wp-scroll-progress-menu.php:25
+#: includes/class-wp-scroll-progress-menu.php:36
+msgid "WP Scroll Progress"
+msgstr ""
+
+#. Description of the plugin
+#: wp-scroll-progress.php
+msgid "A vertical scroll progress line at the edge of the screen: points for the page's sections, a marker that goes down as the page is read, and a bar with the current section on phones."
+msgstr ""
+
+#. Author of the plugin
+#: wp-scroll-progress.php
+msgid "Relevant AS"
+msgstr ""
+
+#. Author URI of the plugin
+#: wp-scroll-progress.php
+msgid "https://relevant.no/"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-menu.php:26
+msgid "Scroll Progress"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-menu.php:37
+msgid "Line"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-roles-page.php:39
+#: views/settings-page.php:16
+msgid "WP Scroll Progress settings"
+msgstr ""
+
+#: includes/class-wp-scroll-progress-roles-page.php:40
+msgid "Settings"
+msgstr ""
+
+#: views/line-page.php:14
+msgid "Scroll progress line"
+msgstr ""
+
+#: views/line-page.php:15
+msgid "The line's look and its points will be set here."
+msgstr ""
+
+#: views/settings-page.php:20
+#: views/settings-page.php:26
+msgid "Access"
+msgstr ""
+
+#: views/settings-page.php:21
+msgid "Roles that may change the scroll progress line: how it looks and its points. Administrators always have access, and only they open this page."
+msgstr ""
+
+#: views/settings-page.php:25
+msgid "Role"
+msgstr ""
+
+#: views/settings-page.php:39
+msgid "always"
+msgstr ""
+
+#. translators: %s: plugin version.
+#: views/whats-new-modal.php:21
+msgid "What's new in WP Scroll Progress %s"
+msgstr ""
+
+#: views/whats-new-modal.php:24
+msgid "Close"
+msgstr ""
+
+#: views/whats-new-modal.php:41
+msgid "All releases"
+msgstr ""
+
+#: views/whats-new-modal.php:42
+msgid "Got it"
+msgstr ""
+
+#. translators: %s: plugin version.
+#: views/whats-new-notice.php:16
+msgid "WP Scroll Progress has been updated to %s."
+msgstr ""
+
+#: views/whats-new-notice.php:18
+msgid "See what's new"
+msgstr ""

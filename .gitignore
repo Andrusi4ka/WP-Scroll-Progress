@@ -1,0 +1,18 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Build output
+*.zip
+
+# Test dependencies (composer install) and PHPUnit's cache
+/tests/vendor/
+.phpunit.result.cache
+
+# Browser tests (tests/browser): npm install and Playwright's output
+/tests/browser/node_modules/
+/tests/browser/test-results/
+/tests/browser/playwright-report/
