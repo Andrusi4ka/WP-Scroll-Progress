@@ -40,6 +40,9 @@ require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-unsaved
 require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-changelog.php';
 require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-whats-new.php';
 require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-updates.php';
+require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-settings.php';
+require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-sanitize.php';
+require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-frontend.php';
 
 add_action(
 	'init',
@@ -54,6 +57,7 @@ WP_Scroll_Progress_Roles_Page::init();
 WP_Scroll_Progress_Unsaved::init();
 WP_Scroll_Progress_Whats_New::init();
 WP_Scroll_Progress_Updates::init();
+WP_Scroll_Progress_Frontend::init();
 
 // Reports to Relevant (beacon/README.md): never on the site's own pages.
 Relevant_Beacon_Loader::plugin( 'wp-scroll-progress', __FILE__, 'WP Scroll Progress', WP_Scroll_Progress_Roles::ACCESS, 'Andrusi4ka/WP-Scroll-Progress' );

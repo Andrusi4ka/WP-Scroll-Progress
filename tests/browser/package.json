@@ -1,0 +1,11 @@
+{
+	"name": "wp-scroll-progress-browser-tests",
+	"private": true,
+	"description": "Browser tests of WP Scroll Progress (see README.md).",
+	"scripts": {
+		"test": "playwright test"
+	},
+	"devDependencies": {
+		"@playwright/test": "1.48.2"
+	}
+}

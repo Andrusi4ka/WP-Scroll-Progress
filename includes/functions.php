@@ -38,13 +38,14 @@ function wp_scroll_progress_enqueue_style( $name ) {
 /**
  * Enqueue assets/js/{name}.js as "wp-scroll-progress-{name}", in the footer.
  *
- * @param string $name File name without ".js".
+ * @param string   $name File name without ".js".
+ * @param string[] $deps Handles it needs first.
  * @return string The handle.
  */
-function wp_scroll_progress_enqueue_script( $name ) {
+function wp_scroll_progress_enqueue_script( $name, $deps = array() ) {
 	$handle = 'wp-scroll-progress-' . $name;
 	$path   = 'assets/js/' . $name . '.js';
-	wp_enqueue_script( $handle, WP_SCROLL_PROGRESS_URL . $path, array(), wp_scroll_progress_asset_version( $path ), true );
+	wp_enqueue_script( $handle, WP_SCROLL_PROGRESS_URL . $path, $deps, wp_scroll_progress_asset_version( $path ), true );
 	return $handle;
 }
 

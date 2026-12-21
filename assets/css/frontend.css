@@ -1,0 +1,335 @@
+/* WP Scroll Progress on the site (assets/js/line.js, bar.js). Its colors and
+   sizes come from the settings as variables: --wpsp-track, --wpsp-accent,
+   --wpsp-width, --wpsp-point, --wpsp-offset, --wpsp-bar-bg, --wpsp-bar-text. */
+
+/* The line: a column of no width at the edge; only its points take clicks. */
+.wpsp {
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	left: var(--wpsp-offset);
+	z-index: 9990;
+	width: 0;
+	pointer-events: none;
+}
+
+.wpsp--right {
+	right: var(--wpsp-offset);
+	left: auto;
+}
+
+.wpsp[hidden],
+.wpsp-bar[hidden],
+.wpsp-sheet[hidden] {
+	display: none;
+}
+
+.wpsp__track,
+.wpsp__fill {
+	position: absolute;
+	top: 0;
+	left: calc(var(--wpsp-width) / -2);
+	width: var(--wpsp-width);
+	border-radius: var(--wpsp-width);
+	background: var(--wpsp-track);
+}
+
+.wpsp__fill {
+	height: 0;
+	background: var(--wpsp-accent);
+}
+
+.wpsp__points {
+	position: absolute;
+	top: 0;
+	left: 0;
+	margin: 0;
+	padding: 0;
+}
+
+/* A point: a dot in a larger target for the finger and the mouse. */
+.wpsp__point {
+	position: absolute;
+	top: -14px;
+	left: -14px;
+	display: block;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	pointer-events: auto;
+	text-decoration: none;
+}
+
+.wpsp__point::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: var(--wpsp-point);
+	height: var(--wpsp-point);
+	margin: calc(var(--wpsp-point) / -2) 0 0 calc(var(--wpsp-point) / -2);
+	border-radius: 50%;
+	background: var(--wpsp-track);
+	transition: background-color 0.3s, transform 0.2s;
+}
+
+.wpsp__point.is-passed::before {
+	background: var(--wpsp-accent);
+}
+
+/* A link to another page: a ring, never "passed". */
+.wpsp__point--link::before {
+	box-sizing: border-box;
+	border-width: 2px;
+	border-style: solid;
+	border-color: var(--wpsp-accent);
+	background: transparent;
+}
+
+.wpsp__point:hover::before,
+.wpsp__point:focus-visible::before {
+	transform: scale(1.5);
+}
+
+.wpsp__point:focus {
+	outline: none;
+}
+
+.wpsp__point:focus-visible {
+	outline-width: 2px;
+	outline-style: solid;
+	outline-color: var(--wpsp-accent);
+	outline-offset: -4px;
+}
+
+/* The name on hover and on focus, on the side of the page. */
+.wpsp__tip {
+	position: absolute;
+	top: 50%;
+	left: 30px;
+	padding: 4px 8px;
+	border-radius: 4px;
+	background: #1d2327;
+	color: #fff;
+	font: 500 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transform: translate(-4px, -50%);
+	transition: opacity 0.2s, transform 0.2s;
+}
+
+.wpsp--right .wpsp__tip {
+	right: 30px;
+	left: auto;
+	transform: translate(4px, -50%);
+}
+
+.wpsp__point:hover .wpsp__tip,
+.wpsp__point:focus-visible .wpsp__tip {
+	opacity: 1;
+	transform: translate(0, -50%);
+}
+
+/* The marker hangs from the end of the line, turning about its top. */
+.wpsp__bob {
+	position: absolute;
+	top: 0;
+	left: -12px;
+	width: 24px;
+	height: 32px;
+	transform-origin: 12px 0;
+}
+
+.wpsp__marker {
+	display: block;
+	width: 24px;
+	height: 32px;
+	fill: var(--wpsp-accent);
+}
+
+.wpsp__label {
+	position: absolute;
+	top: 0;
+	left: 22px;
+	margin-top: 4px;
+	color: var(--wpsp-accent);
+	font: 600 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+	white-space: nowrap;
+}
+
+.wpsp--right .wpsp__label {
+	right: 22px;
+	left: auto;
+}
+
+/* The bar on narrow screens. */
+.wpsp-bar {
+	position: fixed;
+	right: 12px;
+	bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+	left: 12px;
+	z-index: 9990;
+}
+
+.wpsp-bar__open {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+	padding: 12px 16px;
+	border-width: 0;
+	border-radius: 12px;
+	background: var(--wpsp-bar-bg);
+	box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+	color: var(--wpsp-bar-text);
+	font: 500 15px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+	text-align: left;
+	cursor: pointer;
+}
+
+.wpsp-bar__num {
+	flex: none;
+	font-weight: 700;
+	opacity: 0.7;
+	font-variant-numeric: tabular-nums;
+}
+
+.wpsp-bar__text {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* An arrow up: the list opens upwards. */
+.wpsp-bar__chevron {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	margin-top: 4px;
+	border-width: 2px 0 0 2px;
+	border-style: solid;
+	border-color: currentColor;
+	transform: rotate(45deg);
+}
+
+/* The list of sections, from the bottom of the screen. */
+html.wpsp-sheet-open {
+	overflow: hidden;
+}
+
+.wpsp-sheet {
+	position: fixed;
+	inset: 0;
+	z-index: 9991;
+}
+
+.wpsp-sheet__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.5);
+}
+
+.wpsp-sheet__box {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	box-sizing: border-box;
+	max-height: 75vh;
+	overflow-y: auto;
+	padding: 8px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+	border-radius: 16px 16px 0 0;
+	background: #fff;
+	color: #1d2327;
+	font: 400 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.wpsp-sheet__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 8px 0;
+}
+
+.wpsp-sheet__title {
+	font-weight: 600;
+}
+
+.wpsp-sheet__close {
+	position: relative;
+	width: 40px;
+	height: 40px;
+	margin: 0;
+	padding: 0;
+	border-width: 0;
+	border-radius: 50%;
+	background: #f0f0f1;
+	cursor: pointer;
+}
+
+/* The × of two bars. */
+.wpsp-sheet__close::before,
+.wpsp-sheet__close::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 16px;
+	height: 2px;
+	margin: -1px 0 0 -8px;
+	background: #1d2327;
+	transform: rotate(45deg);
+}
+
+.wpsp-sheet__close::after {
+	transform: rotate(-45deg);
+}
+
+.wpsp-sheet__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: wpsp;
+}
+
+.wpsp-sheet__list li {
+	margin: 0;
+	padding: 0;
+	counter-increment: wpsp;
+}
+
+.wpsp-sheet__link {
+	display: flex;
+	gap: 12px;
+	padding: 12px 8px;
+	border-radius: 8px;
+	color: inherit;
+	text-decoration: none;
+}
+
+.wpsp-sheet__link::before {
+	content: counter(wpsp);
+	min-width: 1.5em;
+	color: #646970;
+	font-variant-numeric: tabular-nums;
+}
+
+.wpsp-sheet__link[aria-current="location"] {
+	background: #f0f0f1;
+	font-weight: 600;
+}
+
+.wpsp-sheet__link[aria-current="location"]::before {
+	color: var(--wpsp-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wpsp__point::before,
+	.wpsp__tip {
+		transition: none;
+	}
+}

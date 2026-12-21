@@ -49,10 +49,18 @@ Relevant AS | View details | Check for updates» (тому **немає** `Plugi
 - `wp-scroll-progress.php` — заголовок, константи, підключення, `init()`.
 - `includes/class-wp-scroll-progress-<тема>.php` — один клас на тему:
   `roles` (доступ), `menu` (меню й сторінка Line), `roles-page`
-  (Settings), `unsaved`, `changelog`, `whats-new`, `updates`.
+  (Settings), `unsaved`, `changelog`, `whats-new`, `updates`, `settings`
+  (поля лінії, `fields()`, одна опція `wp_scroll_progress_line`), `sanitize`
+  (очищення за типом поля), `frontend` (файли й налаштування для сайту).
   Помічники — `includes/functions.php` (`wp_scroll_progress_view()`,
   `…_enqueue_style()`, `…_enqueue_script()`).
 - Розмітка сторінок — `views/*.php`; стилі й скрипти — `assets/`.
+- Сайт: `assets/js/points.js` (точки) → `marker.js` (маркер, гойдання) →
+  `line.js` (лінія) → `bar.js` (панель на телефоні) → `frontend.js` (запуск);
+  порядок — `WP_Scroll_Progress_Frontend::SCRIPTS`, спільне — `window.wpScrollProgress`,
+  налаштування — `window.wpScrollProgressConfig`. Без бібліотек, DOM лише через
+  `createElement` / `textContent` (жодного `innerHTML`). Розділ поточний, коли його верх
+  пройшов 45% вікна; нитка доходить до точки саме тоді (`stops()`, `reach()`).
 - Межі: PHP-файл ≤ 400 рядків, функція ≤ 60 (`tests/test-code-size.php`).
   Одна функція — одна задача; не більше 4–5 параметрів і 3 рівнів
   вкладеності; без повторів.
@@ -72,7 +80,8 @@ Relevant AS | View details | Check for updates» (тому **немає** `Plugi
 
 ## Тести
 
-`tests/README.md`. База лише для тестів `wp_scroll_progress_tests`.
+`tests/README.md`; у браузері — `tests/browser/README.md` (`npx playwright test`,
+сторінка `fixture.php`, випадки `cases.php`). База лише для тестів `wp_scroll_progress_tests`.
 На роботі: `WP_CORE_DIR=<копія ядра без wp-content> WP_TESTS_DB_HOST=127.0.1.13
 C:/OSPanel/modules/PHP-8.3/php.exe -d display_startup_errors=0 tests/vendor/bin/phpunit`
 (і `PHP-7.4/php.exe`). Composer на роботі немає: `tests/vendor` скопійовано
