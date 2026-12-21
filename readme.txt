@@ -17,7 +17,13 @@ page's sections. A point that has been passed lights up; a click on a point
 goes to its section. On phones a bar at the bottom shows the current
 section, such as "3/7 Our work", and opens the list of all of them.
 
-Settings: choose which roles may change the line. Administrators always may.
+Scroll Progress → Line: where the points come from (headings, sections, or
+your own list of anchors and links), on which pages the line goes, how it
+looks (side, colors, sizes, marker, swing, names) and the bar on narrow
+screens, with a live preview for desktop and phone.
+
+Scroll Progress → Settings: choose which roles may change the line.
+Administrators always may.
 
 Reports to Relevant: once a day, and when one of Relevant's plugins is
 installed, updated, switched on or off or deleted, the site tells Relevant AS
