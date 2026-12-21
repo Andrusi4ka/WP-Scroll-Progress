@@ -37,7 +37,7 @@
 	}
 
 	function build( config, points ) {
-		var root = make( 'div', 'wpsp wpsp--' + config.side );
+		var root = make( 'div', 'wpsp wpsp--' + config.side + ( config.fade ? ' wpsp--fade' : '' ) );
 		var parts = { root: root, track: make( 'div', 'wpsp__track', root ), fill: make( 'div', 'wpsp__fill', root ) };
 		var nav = make( 'nav', 'wpsp__points', root );
 		nav.setAttribute( 'aria-label', config.text.nav );
@@ -57,7 +57,20 @@
 	}
 
 	function setVars( root, config ) {
-		var vars = { offset: config.offset + 'px', track: config.track_color, accent: config.accent, width: config.line_width + 'px', point: config.point_size + 'px' };
+		var vars = {
+			offset: config.offset + 'px',
+			track: config.track_color,
+			accent: config.accent,
+			width: config.line_width + 'px',
+			point: config.point_size + 'px',
+			marker: config.marker_size + 'px',
+			text: config.text_size + 'px',
+			'tip-bg': config.tip_bg,
+			'tip-text': config.tip_text,
+			'tip-border': config.tip_border + 'px',
+			'tip-border-color': config.tip_border_color,
+			'tip-radius': config.tip_radius + 'px'
+		};
 		Object.keys( vars ).forEach( function ( name ) {
 			root.style.setProperty( '--wpsp-' + name, vars[ name ] );
 		} );
@@ -133,6 +146,8 @@
 			box.at = places( box.stops, config );
 			parts.track.style.top = box.top + 'px';
 			parts.track.style.height = ( box.end - box.top ) + 'px';
+			// The fade is laid over the whole track, the part read too.
+			parts.root.style.setProperty( '--wpsp-len', ( box.end - box.top ) + 'px' );
 			placePoints();
 			this.update( y, shown, true );
 		};

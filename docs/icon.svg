@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1d2327"/><rect x="22" y="9" width="33" height="46" rx="4" fill="none" stroke="#dcdcde" stroke-width="3"/><path fill="#646970" d="M28 18h21v3H28zm0 8h21v3H28zm0 8h15v3H28z"/><path fill="#50575e" d="M11 9h3v46h-3z"/><path fill="#fcc93a" d="M10.5 9h4v24h-4z"/><circle fill="#fcc93a" cx="12.5" cy="34" r="5.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<style>
+/* A page that scrolls: its lines go up while the line at its side fills down,
+   the dot at its end; then the line fades and starts again (4 s). The lines
+   repeat every 24 units, so going back to the start does not show. No motion
+   for "reduce motion": then it stands as drawn below (the line half full). */
+.fill { transform-box: fill-box; transform-origin: top; transform: scaleY(0.5217); }
+.dot { transform: translateY(25px); }
+.read { animation: fade 4s linear infinite; }
+.read .fill { animation: grow 4s ease-in-out infinite; }
+.read .dot { animation: slide 4s ease-in-out infinite; }
+.text { animation: scroll 4s ease-in-out infinite; }
+@keyframes grow { 0% { transform: scaleY(0.1); } 65%, 100% { transform: scaleY(1); } }
+@keyframes slide { 0% { transform: translateY(4.6px); } 65%, 100% { transform: translateY(46px); } }
+@keyframes scroll { 0% { transform: translateY(0); } 65%, 100% { transform: translateY(-24px); } }
+@keyframes fade { 0% { opacity: 0; } 6%, 80% { opacity: 1; } 92%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+	.read, .read .fill, .read .dot, .text { animation: none; }
+}
+</style>
+<defs><clipPath id="page"><rect x="23.5" y="10.5" width="30" height="43"/></clipPath></defs>
+<rect width="64" height="64" rx="12" fill="#1d2327"/>
+<g clip-path="url(#page)"><path class="text" fill="#646970" d="M28 18h21v3H28zm0 8h21v3H28zm0 8h15v3H28zm0 8h21v3H28zm0 8h21v3H28zm0 8h15v3H28zm0 8h21v3H28zm0 8h21v3H28z"/></g>
+<rect x="22" y="9" width="33" height="46" rx="4" fill="none" stroke="#dcdcde" stroke-width="3"/>
+<path fill="#50575e" d="M11 9h3v46h-3z"/>
+<g class="read"><path class="fill" fill="#fcc93a" d="M10.5 9h4v46h-4z"/><circle class="dot" fill="#fcc93a" cx="12.5" cy="9" r="5.5"/></g>
+</svg>

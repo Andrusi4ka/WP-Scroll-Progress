@@ -1,6 +1,7 @@
 /* WP Scroll Progress on the site (assets/js/line.js, bar.js). Its colors and
    sizes come from the settings as variables: --wpsp-track, --wpsp-accent,
-   --wpsp-width, --wpsp-point, --wpsp-offset, --wpsp-bar-bg, --wpsp-bar-text. */
+   --wpsp-width, --wpsp-point, --wpsp-offset, --wpsp-marker, --wpsp-text,
+   --wpsp-tip-* (the name on hover), --wpsp-bar-* (the bar on phones). */
 
 /* The line: a column of no width at the edge; only its points take clicks. */
 .wpsp {
@@ -108,10 +109,11 @@
 	top: 50%;
 	left: 30px;
 	padding: 4px 8px;
-	border-radius: 4px;
-	background: #1d2327;
-	color: #fff;
-	font: 500 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+	border: var(--wpsp-tip-border, 0px) solid var(--wpsp-tip-border-color, transparent);
+	border-radius: var(--wpsp-tip-radius, 4px);
+	background: var(--wpsp-tip-bg, #1d2327);
+	color: var(--wpsp-tip-text, #fff);
+	font: 500 var(--wpsp-text, 13px)/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
 	white-space: nowrap;
 	opacity: 0;
 	pointer-events: none;
@@ -131,36 +133,106 @@
 	transform: translate(0, -50%);
 }
 
-/* The marker hangs from the end of the line, turning about its top. */
+/* The marker hangs from the end of the line, turning about its top. Its
+   width: --wpsp-marker; its height a third more (each shape is 24 × 32). */
 .wpsp__bob {
 	position: absolute;
 	top: 0;
-	left: -12px;
-	width: 24px;
-	height: 32px;
-	transform-origin: 12px 0;
+	left: calc(var(--wpsp-marker, 24px) / -2);
+	width: var(--wpsp-marker, 24px);
+	height: calc(var(--wpsp-marker, 24px) * 4 / 3);
+	transform-origin: calc(var(--wpsp-marker, 24px) / 2) 0;
 }
 
 .wpsp__marker {
 	display: block;
-	width: 24px;
-	height: 32px;
+	width: 100%;
+	height: 100%;
 	fill: var(--wpsp-accent);
 }
 
 .wpsp__label {
 	position: absolute;
 	top: 0;
-	left: 22px;
+	left: calc(var(--wpsp-marker, 24px) / 2 + 10px);
 	margin-top: 4px;
 	color: var(--wpsp-accent);
-	font: 600 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+	font: 600 var(--wpsp-text, 13px)/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
 	white-space: nowrap;
 }
 
 .wpsp--right .wpsp__label {
-	right: 22px;
+	right: calc(var(--wpsp-marker, 24px) / 2 + 10px);
 	left: auto;
+}
+
+/* "Fade the ends": the track and the part read fade out over 15% at each end.
+   The mask has the track's length (--wpsp-len, set by the script), so the part
+   read fades just as the track under it does. Points and the marker do not. */
+.wpsp--fade .wpsp__track,
+.wpsp--fade .wpsp__fill {
+	-webkit-mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
+	mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
+	-webkit-mask-size: 100% var(--wpsp-len, 100%);
+	mask-size: 100% var(--wpsp-len, 100%);
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: 0 0;
+	mask-position: 0 0;
+}
+
+/* The plain line across the top (assets/js/progress.js): the window's width, the
+   line's width high; below the admin bar when it is fixed there. */
+.wpsp--top {
+	right: 0;
+	bottom: auto;
+	left: 0;
+	width: auto;
+	height: var(--wpsp-width);
+}
+
+.admin-bar .wpsp--top {
+	top: 32px;
+}
+
+@media screen and (max-width: 782px) {
+	.admin-bar .wpsp--top {
+		top: 46px;
+	}
+}
+
+/* The admin bar scrolls away here: the top of the window. */
+@media screen and (max-width: 600px) {
+	.admin-bar .wpsp--top {
+		top: 0;
+	}
+}
+
+.wpsp--top .wpsp__track,
+.wpsp--top .wpsp__fill {
+	left: 0;
+	height: 100%;
+	border-radius: 0;
+}
+
+.wpsp--top .wpsp__track {
+	width: 100%;
+}
+
+.wpsp--top .wpsp__fill {
+	width: 0;
+}
+
+.wpsp--top .wpsp__bob {
+	display: none;
+}
+
+.wpsp--fade.wpsp--top .wpsp__track,
+.wpsp--fade.wpsp--top .wpsp__fill {
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+	mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+	-webkit-mask-size: var(--wpsp-len, 100%) 100%;
+	mask-size: var(--wpsp-len, 100%) 100%;
 }
 
 /* The bar on narrow screens. */
@@ -180,14 +252,19 @@
 	width: 100%;
 	margin: 0;
 	padding: 12px 16px;
-	border-width: 0;
-	border-radius: 12px;
+	border: var(--wpsp-bar-border, 0px) solid var(--wpsp-bar-border-color, transparent);
+	border-radius: var(--wpsp-bar-radius, 12px);
 	background: var(--wpsp-bar-bg);
 	box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
 	color: var(--wpsp-bar-text);
-	font: 500 15px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+	font: 500 var(--wpsp-bar-size, 15px)/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
 	text-align: left;
 	cursor: pointer;
+}
+
+/* Shadow off: only its background (and border), if any. */
+.wpsp-bar--flat .wpsp-bar__open {
+	box-shadow: none;
 }
 
 .wpsp-bar__num {

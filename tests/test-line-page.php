@@ -8,7 +8,7 @@
 class Test_WP_Scroll_Progress_Line_Page extends WP_Scroll_Progress_TestCase {
 
 	public function tear_down() {
-		foreach ( array( 'pickr', 'color-picker', 'marker', 'line-page', 'preview' ) as $name ) {
+		foreach ( array( 'pickr', 'color-picker', 'marker', 'line-page', 'pages-field', 'preview' ) as $name ) {
 			wp_dequeue_script( 'wp-scroll-progress-' . $name );
 			wp_deregister_script( 'wp-scroll-progress-' . $name );
 		}
@@ -61,7 +61,7 @@ class Test_WP_Scroll_Progress_Line_Page extends WP_Scroll_Progress_TestCase {
 		$this->assertFalse( wp_script_is( 'wp-scroll-progress-line-page', 'enqueued' ) );
 
 		WP_Scroll_Progress_Line_Page::enqueue( WP_Scroll_Progress_Line_Page::HOOK );
-		foreach ( array( 'pickr', 'color-picker', 'marker', 'line-page', 'preview' ) as $name ) {
+		foreach ( array( 'pickr', 'color-picker', 'marker', 'line-page', 'pages-field', 'preview' ) as $name ) {
 			$this->assertTrue( wp_script_is( 'wp-scroll-progress-' . $name, 'enqueued' ), $name );
 		}
 		$this->assertContains( 'jquery-ui-sortable', wp_scripts()->registered['wp-scroll-progress-line-page']->deps );
@@ -84,14 +84,58 @@ class Test_WP_Scroll_Progress_Line_Page extends WP_Scroll_Progress_TestCase {
 		$this->assertSame( 1, substr_count( $html, 'name=' ), 'only the number is sent' );
 	}
 
-	public function test_post_types_none_ticked_is_sent_too() {
-		$html = WP_Scroll_Progress_Fields::post_types( array( 'page' ) );
-		$this->assertStringContainsString( '<input type="hidden" name="wp_scroll_progress_line[post_types][]" value="">', $html );
-		$this->assertMatchesRegularExpression( '#value="page" checked#', $html );
-		$this->assertStringContainsString( 'value="post">', $html );
-		$this->assertStringNotContainsString( 'value="attachment"', $html );
+	public function test_the_pages_none_ticked_is_sent_too() {
+		$parent = self::factory()->post->create( array( 'post_type' => 'page', 'post_title' => 'Parent <b>' ) );
+		$child  = self::factory()->post->create( array( 'post_type' => 'page', 'post_title' => 'Child', 'post_parent' => $parent ) );
+		$draft  = self::factory()->post->create( array( 'post_type' => 'page', 'post_title' => 'Later', 'post_status' => 'draft' ) );
+		self::factory()->post->create( array( 'post_type' => 'post', 'post_title' => 'A post' ) );
+
+		$all = WP_Scroll_Progress_Pages_Field::render( array() );
+		$this->assertStringContainsString( '<input type="hidden" name="wp_scroll_progress_line[pages][]" value="">', $all );
+		$this->assertMatchesRegularExpression( '#class="wpsp-pages__all"[^>]*checked#', $all );
+		$this->assertStringContainsString( 'Parent &lt;b&gt;', $all );
+		$this->assertStringContainsString( 'Later — Draft', $all );
+		$this->assertStringNotContainsString( 'A post', $all );
+		$this->assertSame( 3, substr_count( $all, 'name="wp_scroll_progress_line[pages][]" value="' ) - 1 );
+
+		$some = WP_Scroll_Progress_Pages_Field::render( array( $child ) );
+		$this->assertMatchesRegularExpression( '#value="' . $child . '"[^>]*checked#', $some );
+		$this->assertDoesNotMatchRegularExpression( '#class="wpsp-pages__all"[^>]*checked#', $some );
+		$this->assertDoesNotMatchRegularExpression( '#value="' . $draft . '"[^>]*checked#', $some );
+
+		$depth = wp_list_pluck( WP_Scroll_Progress_Pages_Field::pages(), 'depth', 'id' );
+		$this->assertSame( 0, $depth[ $parent ] );
+		$this->assertSame( 1, $depth[ $child ] );
 	}
 
+	public function test_the_menu_one_group_shown_at_a_time() {
+		$this->log_in( 'administrator' );
+		$html   = $this->printed( array( 'WP_Scroll_Progress_Line_Page', 'render' ) );
+		$groups = array_keys( WP_Scroll_Progress_Line_Page::groups() );
+		$this->assertSame( array( 'general', 'line', 'points', 'marker', 'phones' ), $groups );
+		foreach ( $groups as $index => $group ) {
+			$this->assertStringContainsString( 'data-group="' . $group . '"', $html );
+			$this->assertMatchesRegularExpression( '#<fieldset[^>]+id="wpsp-group-' . $group . '"' . ( $index ? '[^>]* hidden' : '(?![^>]* hidden)' ) . '#', $html, $group );
+		}
+		$this->assertSame( 1, substr_count( $html, 'aria-current="true"' ) );
+		// Points: in the menu for the line with points only (assets/js/line-page.js hides it).
+		$this->assertMatchesRegularExpression( '#<button[^>]+data-group="points"[^>]+data-wpsp-when="type=sections"#', $html );
+		$this->assertDoesNotMatchRegularExpression( '#<button[^>]+data-group="line"[^>]+data-wpsp-when#', $html );
+	}
+
+	public function test_the_preview_three_devices() {
+		$this->log_in( 'administrator' );
+		$html = $this->printed( array( 'WP_Scroll_Progress_Line_Page', 'render' ) );
+		foreach ( WP_Scroll_Progress_Preview::DEVICES as $device => $frame ) {
+			$this->assertStringContainsString( 'data-device="' . $device . '"', $html );
+			$this->assertFileExists( WP_SCROLL_PROGRESS_DIR . $frame['src'] );
+		}
+		$this->assertSame( array_keys( WP_Scroll_Progress_Preview::SIZES ), array_keys( WP_Scroll_Progress_Preview::DEVICES ) );
+		$this->assertSame( 1, substr_count( $html, 'aria-pressed="true"' ) );
+		foreach ( WP_Scroll_Progress_Preview::frames() as $frame ) {
+			$this->assertArrayNotHasKey( 'src', $frame );
+		}
+	}
 	public function test_a_color_knows_its_default() {
 		$html = WP_Scroll_Progress_Fields::color( 'accent', '#123456', 'Accent' );
 		$this->assertStringContainsString( 'data-default="#d9a40c"', $html );

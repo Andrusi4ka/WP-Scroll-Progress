@@ -2,7 +2,8 @@
 /**
  * The line on the site's pages: its script and style, and its settings for
  * the script. The script finds the points on the page itself and shows the
- * line only when there are at least two (assets/js/frontend.js).
+ * line only when there are at least two (assets/js/frontend.js); the plain
+ * line needs none (assets/js/progress.js).
  *
  * @package WP_Scroll_Progress
  */
@@ -14,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class WP_Scroll_Progress_Frontend {
 
 	// In the order they run: each one needs the ones before it.
-	const SCRIPTS = array( 'points', 'marker', 'line', 'bar', 'frontend' );
+	const SCRIPTS = array( 'points', 'marker', 'line', 'progress', 'bar', 'frontend' );
 
 	public static function init() {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
@@ -38,23 +39,15 @@ class WP_Scroll_Progress_Frontend {
 	}
 
 	/**
-	 * Whether the settings' "where" lets the line on the current page: every
-	 * page, or only single posts of the chosen types; never an excluded ID.
+	 * Whether the line goes on the current page by the settings' pages: on
+	 * every page when none are chosen, else only on those.
 	 *
 	 * @param array $settings WP_Scroll_Progress_Settings::get().
 	 * @return bool
 	 */
 	private static function on_this_page( $settings ) {
-		$exclude = isset( $settings['exclude'] ) ? (array) $settings['exclude'] : array();
-		$id      = (int) get_queried_object_id();
-		if ( $id && is_singular() && in_array( $id, $exclude, true ) ) {
-			return false;
-		}
-		if ( isset( $settings['show_on'] ) && 'singular' === $settings['show_on'] ) {
-			$types = isset( $settings['post_types'] ) ? (array) $settings['post_types'] : array();
-			return ! empty( $types ) && is_singular( $types );
-		}
-		return true;
+		$pages = isset( $settings['pages'] ) ? array_map( 'intval', (array) $settings['pages'] ) : array();
+		return empty( $pages ) || is_page( $pages );
 	}
 
 	public static function enqueue() {
@@ -78,7 +71,7 @@ class WP_Scroll_Progress_Frontend {
 	 */
 	public static function config_json( $settings ) {
 		// The page decides these on the server; the script needs none of them.
-		unset( $settings['enabled'], $settings['show_on'], $settings['post_types'], $settings['exclude'] );
+		unset( $settings['enabled'], $settings['pages'] );
 		$settings['text'] = array(
 			'nav'   => __( 'Sections of the page', 'wp-scroll-progress' ),
 			'open'  => __( 'All sections', 'wp-scroll-progress' ),

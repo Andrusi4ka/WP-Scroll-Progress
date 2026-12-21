@@ -53,16 +53,20 @@ Relevant AS | View details | Check for updates» (тому **немає** `Plugi
   (Settings), `unsaved`, `changelog`, `whats-new`, `updates`, `settings`
   (поля лінії, `fields()`, одна опція `wp_scroll_progress_line`), `sanitize`
   (очищення за типом поля), `frontend` (файли й налаштування для сайту),
-  `line-page` (сторінка Line: збереження, файли), `fields` (поля сторінки),
-  `preview` (AJAX прев'ю), `color-picker` і `palette` (Pickr у `vendor/pickr`).
+  `line-page` (сторінка Line: збереження, файли, групи меню `groups()`), `fields` (поля
+  сторінки), `pages-field` (вибір сторінок),
+  `preview` (AJAX прев'ю, пристрої `SIZES` / `DEVICES`), `color-picker` і `palette` (Pickr у `vendor/pickr`).
   Помічники — `includes/functions.php` (`wp_scroll_progress_view()`,
   `…_enqueue_style()`, `…_enqueue_script()`).
-- Розмітка сторінок — `views/*.php` (Line: `line-page` + `line-points`, `line-point`,
-  `line-where`, `line-look`, `line-phone`, `line-preview`; прев'ю — `preview-page`);
-  стилі й скрипти — `assets/` (адмінка Line: `line-page.js`, `preview.js`,
-  `color-picker.js`; у iframe прев'ю — `preview-frame.js`).
+- Розмітка сторінок — `views/*.php` (Line: `line-page` — меню й групи `line-general`,
+  `line-line` (тип, місце, вигляд), `line-points` (+ `line-points-list`, `line-point`; у меню лише для
+  лінії з точками), `line-marker` (+ `line-tip`), `line-phones` (рамка й кути — спільний `line-frame`),
+  потім `line-preview`; прев'ю — `preview-page`);
+  стилі й скрипти — `assets/` (адмінка Line: `line-page.js` (меню, поля), `pages-field.js`,
+  `preview.js` (пристрої, малюнки `assets/images/preview/`), `color-picker.js`; у iframe прев'ю — `preview-frame.js`).
 - Сайт: `assets/js/points.js` (точки) → `marker.js` (маркер, гойдання) →
-  `line.js` (лінія) → `bar.js` (панель на телефоні) → `frontend.js` (запуск);
+  `line.js` (лінія з точками) → `progress.js` (проста лінія, `type` plain; збоку або вгорі — `side` top)
+  → `bar.js` (панель на телефоні) → `frontend.js` (запуск);
   порядок — `WP_Scroll_Progress_Frontend::SCRIPTS`, спільне — `window.wpScrollProgress`,
   налаштування — `window.wpScrollProgressConfig`. Без бібліотек, DOM лише через
   `createElement` / `textContent` (жодного `innerHTML`). Розділ поточний, коли його верх

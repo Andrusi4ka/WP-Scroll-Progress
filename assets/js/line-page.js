@@ -1,5 +1,6 @@
 /**
- * WP Scroll Progress: the Line page's form. Sliders and their numbers move
+ * WP Scroll Progress: the Line page's form. The menu shows one group of
+ * fields at a time. Sliders and their numbers move
  * together; rows with data-wpsp-when show only while another field has one
  * of the values; the marker tiles are drawn with the site's marker.js; the
  * list of points typed by hand can be added to, emptied and reordered (drag
@@ -29,10 +30,20 @@
 		return value;
 	}
 
+	// Rows, blocks and buttons shown only while another field has one of their values
+	// ("marker=drop|circle"); several rules, space apart, must all hold ("type=sections tooltips=1").
+	// A button chosen but now hidden (Top, once the line has points): the first one shown instead.
 	function showRows( form ) {
 		form.querySelectorAll( '[data-wpsp-when]' ).forEach( function ( row ) {
-			var rule = row.getAttribute( 'data-wpsp-when' ).split( '=' );
-			row.hidden = rule[ 1 ].split( '|' ).indexOf( valueOf( form, rule[ 0 ] ) ) === -1;
+			row.hidden = ! row.getAttribute( 'data-wpsp-when' ).split( ' ' ).every( function ( text ) {
+				var rule = text.split( '=' );
+				return rule[ 1 ].split( '|' ).indexOf( valueOf( form, rule[ 0 ] ) ) !== -1;
+			} );
+			var chosen = row.hidden && row.querySelector( ':scope > input[type="radio"]:checked' );
+			if ( chosen ) {
+				chosen.closest( '.wpsp-segments' ).querySelector( '.wpsp-segments__item:not([hidden]) input' ).checked = true;
+				showRows( form );
+			}
 		} );
 	}
 
@@ -57,6 +68,41 @@
 				tile.appendChild( svg );
 			}
 		} );
+	}
+
+	// The menu: one group of fields shown at a time; the one chosen last
+	// again after saving or coming back (kept in this browser).
+	function Menu( form ) {
+		var items = form.querySelectorAll( '.wpsp-menu__item' );
+		var KEY = 'wpScrollProgressGroup';
+
+		function show( group ) {
+			var found = false;
+			items.forEach( function ( item ) {
+				found = found || ( ! item.hidden && item.getAttribute( 'data-group' ) === group );
+			} );
+			if ( ! found ) {
+				return;
+			}
+			items.forEach( function ( item ) {
+				item.setAttribute( 'aria-current', item.getAttribute( 'data-group' ) === group ? 'true' : 'false' );
+			} );
+			form.querySelectorAll( '.wpsp-section[data-group]' ).forEach( function ( section ) {
+				section.hidden = section.getAttribute( 'data-group' ) !== group;
+			} );
+			try {
+				window.localStorage.setItem( KEY, group );
+			} catch ( e ) {}
+		}
+
+		items.forEach( function ( item ) {
+			item.addEventListener( 'click', function () {
+				show( item.getAttribute( 'data-group' ) );
+			} );
+		} );
+		try {
+			show( window.localStorage.getItem( KEY ) );
+		} catch ( e ) {}
 	}
 
 	function Points( form ) {
@@ -119,9 +165,11 @@
 		if ( ! form ) {
 			return;
 		}
+		// The rows first: the menu does not open a group whose item is hidden (Points, for a plain line).
+		showRows( form );
+		Menu( form );
 		syncNumbers( form );
 		drawMarkers( form );
-		showRows( form );
 		form.addEventListener( 'change', function () {
 			showRows( form );
 		} );

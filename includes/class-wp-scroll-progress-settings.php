@@ -20,13 +20,13 @@ class WP_Scroll_Progress_Settings {
 	/**
 	 * Every field: type, default and what is allowed. Types: bool; choice
 	 * (one of `choices`); int (`min` … `max`); color (hex or rgb[a]);
-	 * selector (CSS, for the area); points (the list typed by hand); types
-	 * (public post types); ids (post IDs).
+	 * selector (CSS, for the area); points (the list typed by hand); ids
+	 * (post IDs).
 	 *
 	 * @return array name => field
 	 */
 	public static function fields() {
-		return array_merge( self::point_fields(), self::where_fields(), self::look_fields(), self::phone_fields() );
+		return array_merge( self::point_fields(), self::where_fields(), self::look_fields(), self::name_fields(), self::phone_fields() );
 	}
 
 	/**
@@ -35,6 +35,8 @@ class WP_Scroll_Progress_Settings {
 	private static function point_fields() {
 		return array(
 			'enabled'   => array( 'type' => 'bool', 'default' => true ),
+			// sections: the line with points; plain: only how much has been read.
+			'type'      => array( 'type' => 'choice', 'default' => 'sections', 'choices' => array( 'sections', 'plain' ) ),
 			// headings: the area's headings; sections: section[id] and [data-scroll-progress].
 			'source'    => array( 'type' => 'choice', 'default' => 'headings', 'choices' => array( 'headings', 'sections', 'none' ) ),
 			'heading'   => array( 'type' => 'choice', 'default' => 'h2', 'choices' => array( 'h2', 'h3', 'h2h3' ) ),
@@ -53,11 +55,8 @@ class WP_Scroll_Progress_Settings {
 	 */
 	private static function where_fields() {
 		return array(
-			// all: every page of the site; singular: single posts and pages of the chosen types.
-			'show_on'    => array( 'type' => 'choice', 'default' => 'all', 'choices' => array( 'all', 'singular' ) ),
-			'post_types' => array( 'type' => 'types', 'default' => array( 'page' ) ),
-			// Never on these (posts, pages: their IDs).
-			'exclude'    => array( 'type' => 'ids', 'default' => array() ),
+			// The pages (Pages) the line goes on; none: every page of the site.
+			'pages' => array( 'type' => 'ids', 'default' => array() ),
 		);
 	}
 
@@ -66,7 +65,8 @@ class WP_Scroll_Progress_Settings {
 	 */
 	private static function look_fields() {
 		return array(
-			'side'        => array( 'type' => 'choice', 'default' => 'left', 'choices' => array( 'left', 'right' ) ),
+			// top: across the top of the window, for the plain line only.
+			'side'        => array( 'type' => 'choice', 'default' => 'left', 'choices' => array( 'left', 'right', 'top' ) ),
 			'offset'      => array( 'type' => 'int', 'default' => 32, 'min' => 0, 'max' => 200 ),
 			// The track, in % of the window's height.
 			'track_top'   => array( 'type' => 'int', 'default' => 20, 'min' => 0, 'max' => 45 ),
@@ -77,12 +77,32 @@ class WP_Scroll_Progress_Settings {
 			'accent'      => array( 'type' => 'color', 'default' => '#d9a40c' ),
 			'line_width'  => array( 'type' => 'int', 'default' => 2, 'min' => 1, 'max' => 6 ),
 			'point_size'  => array( 'type' => 'int', 'default' => 8, 'min' => 4, 'max' => 20 ),
+			// The track and the part read fade out at both ends (15% each).
+			'fade'        => array( 'type' => 'bool', 'default' => false ),
 			'marker'      => array( 'type' => 'choice', 'default' => 'plumb', 'choices' => array( 'plumb', 'drop', 'circle', 'arrow', 'none' ) ),
 			// How much the marker swings when the page scrolls: 0 = not at all.
 			'swing'       => array( 'type' => 'int', 'default' => 50, 'min' => 0, 'max' => 100 ),
-			'tooltips'    => array( 'type' => 'bool', 'default' => true ),
+			// Its width; its height is a third more.
+			'marker_size' => array( 'type' => 'int', 'default' => 24, 'min' => 12, 'max' => 48 ),
+		);
+	}
+
+	/**
+	 * @return array The points' names: on hover, and the current one beside the marker.
+	 */
+	private static function name_fields() {
+		return array(
+			'tooltips'          => array( 'type' => 'bool', 'default' => true ),
 			// The current section's name beside the marker.
-			'label'       => array( 'type' => 'bool', 'default' => false ),
+			'label'             => array( 'type' => 'bool', 'default' => false ),
+			// Both names' text, px.
+			'text_size'         => array( 'type' => 'int', 'default' => 13, 'min' => 10, 'max' => 24 ),
+			// The name on hover: transparent background and no border: only its text.
+			'tip_bg'            => array( 'type' => 'color', 'default' => '#1d2327' ),
+			'tip_text'          => array( 'type' => 'color', 'default' => '#ffffff' ),
+			'tip_border'        => array( 'type' => 'int', 'default' => 0, 'min' => 0, 'max' => 6 ),
+			'tip_border_color'  => array( 'type' => 'color', 'default' => '#d9a40c' ),
+			'tip_radius'        => array( 'type' => 'int', 'default' => 4, 'min' => 0, 'max' => 20 ),
 		);
 	}
 
@@ -91,9 +111,15 @@ class WP_Scroll_Progress_Settings {
 	 */
 	private static function phone_fields() {
 		return array(
-			'bar'      => array( 'type' => 'bool', 'default' => true ),
-			'bar_bg'   => array( 'type' => 'color', 'default' => '#1d2327' ),
-			'bar_text' => array( 'type' => 'color', 'default' => '#ffffff' ),
+			'bar'              => array( 'type' => 'bool', 'default' => true ),
+			'bar_bg'           => array( 'type' => 'color', 'default' => '#1d2327' ),
+			'bar_text'         => array( 'type' => 'color', 'default' => '#ffffff' ),
+			// Its text, px.
+			'bar_size'         => array( 'type' => 'int', 'default' => 15, 'min' => 12, 'max' => 24 ),
+			'bar_border'       => array( 'type' => 'int', 'default' => 0, 'min' => 0, 'max' => 6 ),
+			'bar_border_color' => array( 'type' => 'color', 'default' => '#d9a40c' ),
+			'bar_radius'       => array( 'type' => 'int', 'default' => 12, 'min' => 0, 'max' => 30 ),
+			'bar_shadow'       => array( 'type' => 'bool', 'default' => true ),
 		);
 	}
 

@@ -2,7 +2,7 @@
 
 A vertical scroll progress line for WordPress. It sits at the edge of the screen and shows how far the page has been read.
 
-![Scroll Progress → Line: the settings in cards on the left, a live preview of a sample page on the right](docs/screenshot.png)
+![Scroll Progress → Line: the settings in groups on the left, a live preview of a sample page on the right](docs/screenshot.png)
 
 ## What it does
 
@@ -12,12 +12,13 @@ A vertical scroll progress line for WordPress. It sits at the edge of the screen
 
 ## Settings
 
-Under **Scroll Progress → Line**, with a live preview (desktop and phone) that follows every change before it is saved:
+Under **Scroll Progress → Line**, the settings in groups (a menu on the left), with a live preview on a desktop, tablet or phone that follows every change before it is saved:
 
-- **Points**: from the page's headings (H2, H3 or both) or its sections, in the whole page or in an area you name; plus points of your own (a name and an anchor such as `#prices`, or a link), dragged into order. They go on the line as far down as on the page, or evenly.
-- **Where**: every page, or single posts of the types you choose; never on the pages you list.
-- **Look**: the side, the distance from the edge, where the line starts and ends, its colors, width and point size, the marker (plumb, drop, circle, arrow or none) and how much it swings, the names on hover and beside the marker.
-- **Narrow screens**: from which window width the line shows; below it, the bar and its colors.
+- **General**: the line on or off, and its pages: all of them, or only the pages you tick.
+- **Line**: what it shows: the page's sections as points, or a plain line: only how much has been read, at the side or across the top of the window (the plain line only); the side, the distance from the edge, where the line starts and ends, its colors, width and point size, and whether its ends fade out.
+- **Points** (for the line with points): they come from the page's headings (H2, H3 or both) or its sections, in the whole page or in an area you name; plus points of your own (a name and an anchor such as `#prices`, or a link), dragged into order. They go on the line as far down as on the page, or evenly.
+- **Marker**: plumb, drop, circle, arrow or none, its size and how much it swings; the names on hover and beside the marker, their text size, and the look of the name on hover (background, text, border, corners: a transparent background with no border leaves only the text).
+- **Phones**: from which window width the line shows; below it, the bar: its colors, text size, border, corners and shadow.
 
 Under **Scroll Progress → Settings**, choose which roles may change the line. Administrators always may.
 

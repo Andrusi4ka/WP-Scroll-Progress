@@ -10,7 +10,7 @@ test( 'Points: the headings of <main>, not the header, footer or a hidden one; t
 	const errors = await open( page, 'default' );
 	expect( await points( page ) ).toEqual( [ 'Who we are', 'What we do', 'Stories', 'The client area', 'Our experts', 'Photos', 'Where to start' ] );
 	const files = await page.evaluate( () => performance.getEntriesByType( 'resource' ).map( ( e ) => e.name ).filter( ( n ) => n.includes( '/wp-scroll-progress/assets/' ) ).map( ( n ) => n.replace( /\?.*/, '' ).split( '/' ).pop() ).sort() );
-	expect( files ).toEqual( [ 'bar.js', 'frontend.css', 'frontend.js', 'line.js', 'marker.js', 'points.js' ] );
+	expect( files ).toEqual( [ 'bar.js', 'frontend.css', 'frontend.js', 'line.js', 'marker.js', 'points.js', 'progress.js' ] );
 	// Each heading got an id to link to.
 	expect( await page.locator( '.wpsp__point' ).first().getAttribute( 'href' ) ).toBe( '#wpsp-who-we-are' );
 	expect( errors ).toEqual( [] );
@@ -137,4 +137,27 @@ test.describe( 'With "reduce motion"', () => {
 		}
 		seen.forEach( ( t ) => expect( t ).toMatch( /rotate\(0(\.0+)?deg\)/ ) );
 	} );
+} );
+
+test( 'Sizes and the name\'s box as set: the marker, the names\' text, a name with no background', async ( { page } ) => {
+	await open( page, 'default' );
+	const plain = await page.locator( '.wpsp__bob' ).boundingBox();
+	expect( [ Math.round( plain.width ), Math.round( plain.height ) ] ).toEqual( [ 24, 32 ] );
+	await expect( page.locator( '.wpsp__tip' ).first() ).toHaveCSS( 'background-color', 'rgb(29, 35, 39)' );
+
+	await open( page, 'styled' );
+	const bob = await page.locator( '.wpsp__bob' ).boundingBox();
+	expect( [ Math.round( bob.width ), Math.round( bob.height ) ] ).toEqual( [ 40, 53 ] );
+	await scrollToStop( page, 2 );
+	const label = page.locator( '.wpsp__label' );
+	await expect( label ).toHaveCSS( 'font-size', '18px' );
+	// Beside the marker, not over it.
+	expect( ( await label.boundingBox() ).x ).toBeGreaterThanOrEqual( bob.x + bob.width );
+	const tip = page.locator( '.wpsp__tip' ).first();
+	await expect( tip ).toHaveCSS( 'font-size', '18px' );
+	await expect( tip ).toHaveCSS( 'background-color', 'rgba(0, 0, 0, 0)' );
+	await expect( tip ).toHaveCSS( 'color', 'rgb(18, 52, 86)' );
+	await expect( tip ).toHaveCSS( 'border-top-width', '2px' );
+	await expect( tip ).toHaveCSS( 'border-top-color', 'rgb(255, 0, 0)' );
+	await expect( tip ).toHaveCSS( 'border-top-left-radius', '0px' );
 } );

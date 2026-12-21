@@ -66,35 +66,33 @@ class Test_WP_Scroll_Progress_Frontend extends WP_Scroll_Progress_TestCase {
 		$this->assertMatchesRegularExpression( '#^/tests\s+export-ignore#m', (string) file_get_contents( WP_SCROLL_PROGRESS_DIR . '.gitattributes' ) );
 	}
 
-	public function test_only_on_single_posts_of_the_chosen_types() {
+	public function test_only_on_the_pages_ticked() {
 		$page     = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		$other    = self::factory()->post->create( array( 'post_type' => 'page' ) );
 		$post     = self::factory()->post->create();
-		$settings = array_merge( WP_Scroll_Progress_Settings::defaults(), array( 'show_on' => 'singular', 'post_types' => array( 'page' ) ) );
+		$settings = array_merge( WP_Scroll_Progress_Settings::defaults(), array( 'pages' => array( $page ) ) );
 
 		$this->go_to( get_permalink( $page ) );
 		$this->assertTrue( WP_Scroll_Progress_Frontend::shows( $settings ) );
+		$this->go_to( get_permalink( $other ) );
+		$this->assertFalse( WP_Scroll_Progress_Frontend::shows( $settings ) );
 		$this->go_to( get_permalink( $post ) );
-		$this->assertFalse( WP_Scroll_Progress_Frontend::shows( $settings ) );
+		$this->assertFalse( WP_Scroll_Progress_Frontend::shows( $settings ), 'a post is not a page ticked' );
 		$this->go_to( home_url( '/' ) );
-		$this->assertFalse( WP_Scroll_Progress_Frontend::shows( $settings ), 'the blog home is not a single post' );
-
-		$settings['post_types'] = array();
-		$this->go_to( get_permalink( $page ) );
-		$this->assertFalse( WP_Scroll_Progress_Frontend::shows( $settings ), 'no types chosen: nowhere' );
+		$this->assertFalse( WP_Scroll_Progress_Frontend::shows( $settings ) );
 	}
 
-	public function test_never_on_an_excluded_page_and_everywhere_else() {
-		$page     = self::factory()->post->create( array( 'post_type' => 'page' ) );
-		$settings = array_merge( WP_Scroll_Progress_Settings::defaults(), array( 'exclude' => array( $page ) ) );
-		$this->go_to( get_permalink( $page ) );
-		$this->assertFalse( WP_Scroll_Progress_Frontend::shows( $settings ) );
+	public function test_no_page_ticked_every_page() {
+		$post     = self::factory()->post->create();
+		$settings = array_merge( WP_Scroll_Progress_Settings::defaults(), array( 'pages' => array() ) );
+		$this->go_to( get_permalink( $post ) );
+		$this->assertTrue( WP_Scroll_Progress_Frontend::shows( $settings ) );
 		$this->go_to( home_url( '/' ) );
 		$this->assertTrue( WP_Scroll_Progress_Frontend::shows( $settings ) );
 	}
-
 	public function test_the_script_gets_no_where_settings() {
 		$config = json_decode( WP_Scroll_Progress_Frontend::config_json( WP_Scroll_Progress_Settings::defaults() ), true );
-		foreach ( array( 'show_on', 'post_types', 'exclude' ) as $key ) {
+		foreach ( array( 'pages', 'show_on', 'post_types', 'exclude' ) as $key ) {
 			$this->assertArrayNotHasKey( $key, $config );
 		}
 	}

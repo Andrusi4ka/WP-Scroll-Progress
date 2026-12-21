@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Scroll Progress 1.0.0\n"
+"Project-Id-Version: WP Scroll Progress 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-scroll-progress\n"
 "Last-Translator: Relevant AS\n"
 "Language: uk\n"
@@ -11,7 +11,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T13:20:05+01:00\n"
+"POT-Creation-Date: 2026-12-21T15:17:34+01:00\n"
 "PO-Revision-Date: 2026-12-21 14:00+0100\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: wp-scroll-progress\n"
@@ -83,28 +83,52 @@ msgid "Pick a color from the screen"
 msgstr "Взяти колір з екрана"
 
 #. translators: %s: the color's name (Line, Accent…).
-#: includes/class-wp-scroll-progress-fields.php:150
+#: includes/class-wp-scroll-progress-fields.php:192
 msgid "%s: choose a color"
 msgstr "%s: вибрати колір"
 
-#: includes/class-wp-scroll-progress-frontend.php:83
+#: includes/class-wp-scroll-progress-frontend.php:76
 msgid "Sections of the page"
 msgstr "Розділи сторінки"
 
-#: includes/class-wp-scroll-progress-frontend.php:84
+#: includes/class-wp-scroll-progress-frontend.php:77
 msgid "All sections"
 msgstr "Усі розділи"
 
-#: includes/class-wp-scroll-progress-frontend.php:85
+#: includes/class-wp-scroll-progress-frontend.php:78
 #: views/whats-new-modal.php:24
 msgid "Close"
 msgstr "Закрити"
 
-#: includes/class-wp-scroll-progress-frontend.php:86
+#: includes/class-wp-scroll-progress-frontend.php:79
 msgid "Sections"
 msgstr "Розділи"
 
-#: includes/class-wp-scroll-progress-line-page.php:65
+#: includes/class-wp-scroll-progress-line-page.php:47
+msgid "General"
+msgstr "Загальне"
+
+#: includes/class-wp-scroll-progress-line-page.php:48
+#: includes/class-wp-scroll-progress-menu.php:37
+#: views/line-general.php:15
+#: views/line-line.php:59
+msgid "Line"
+msgstr "Лінія"
+
+#: includes/class-wp-scroll-progress-line-page.php:50
+msgid "Points"
+msgstr "Точки"
+
+#: includes/class-wp-scroll-progress-line-page.php:51
+#: views/line-marker.php:16
+msgid "Marker"
+msgstr "Маркер"
+
+#: includes/class-wp-scroll-progress-line-page.php:52
+msgid "Phones"
+msgstr "Телефони"
+
+#: includes/class-wp-scroll-progress-line-page.php:83
 msgid "The preview could not be loaded."
 msgstr "Не вдалося завантажити перегляд."
 
@@ -112,11 +136,26 @@ msgstr "Не вдалося завантажити перегляд."
 msgid "Scroll Progress"
 msgstr "Scroll Progress"
 
-#: includes/class-wp-scroll-progress-menu.php:37
-#: views/line-look.php:41
-#: views/line-page.php:22
-msgid "Line"
-msgstr "Лінія"
+#: includes/class-wp-scroll-progress-pages-field.php:34
+msgid "(no title)"
+msgstr "(без назви)"
+
+#: includes/class-wp-scroll-progress-pages-field.php:67
+msgid "All pages"
+msgstr "Усі сторінки"
+
+#. translators: %d: how many pages are ticked.
+#: includes/class-wp-scroll-progress-pages-field.php:72
+msgid "%d pages"
+msgstr "Сторінок: %d"
+
+#: includes/class-wp-scroll-progress-pages-field.php:75
+msgid "Search pages"
+msgstr "Пошук сторінок"
+
+#: includes/class-wp-scroll-progress-pages-field.php:78
+msgid "No pages found."
+msgstr "Сторінок не знайдено."
 
 #: includes/class-wp-scroll-progress-palette.php:66
 msgid "Primary color"
@@ -150,6 +189,30 @@ msgstr "Світло-сірий"
 msgid "White"
 msgstr "Білий"
 
+#: includes/class-wp-scroll-progress-preview.php:62
+msgid "Desktop"
+msgstr "Комп'ютер"
+
+#: includes/class-wp-scroll-progress-preview.php:62
+msgid "Desktop (1280 px)"
+msgstr "Комп'ютер (1280 px)"
+
+#: includes/class-wp-scroll-progress-preview.php:63
+msgid "Tablet"
+msgstr "Планшет"
+
+#: includes/class-wp-scroll-progress-preview.php:63
+msgid "Tablet (820 px)"
+msgstr "Планшет (820 px)"
+
+#: includes/class-wp-scroll-progress-preview.php:64
+msgid "Phone"
+msgstr "Телефон"
+
+#: includes/class-wp-scroll-progress-preview.php:64
+msgid "Phone (390 px)"
+msgstr "Телефон (390 px)"
+
 #: includes/class-wp-scroll-progress-roles-page.php:39
 #: views/settings-page.php:16
 msgid "WP Scroll Progress settings"
@@ -159,138 +222,230 @@ msgstr "Налаштування WP Scroll Progress"
 msgid "Settings"
 msgstr "Налаштування"
 
-#: views/line-look.php:17
-msgid "Plumb"
-msgstr "Висок"
+#: views/line-frame.php:18
+msgid "Border"
+msgstr "Рамка"
 
-#: views/line-look.php:18
-msgid "Drop"
-msgstr "Крапля"
+#: views/line-frame.php:18
+msgid "0: no border."
+msgstr "0 — без рамки."
 
-#: views/line-look.php:19
-msgid "Circle"
-msgstr "Коло"
+#: views/line-frame.php:19
+msgid "Border color"
+msgstr "Колір рамки"
 
-#: views/line-look.php:20
-msgid "Arrow"
-msgstr "Стрілка"
+#: views/line-frame.php:20
+msgid "Corners"
+msgstr "Заокруглення"
 
-#: views/line-look.php:21
-msgid "None"
-msgstr "Без маркера"
-
-#: views/line-look.php:25
-msgid "Look"
-msgstr "Вигляд"
-
-#: views/line-look.php:28
-msgid "Side"
-msgstr "Бік"
-
-#: views/line-look.php:33
-msgid "Left"
-msgstr "Ліворуч"
-
-#: views/line-look.php:34
-msgid "Right"
-msgstr "Праворуч"
-
-#: views/line-look.php:38
-msgid "From the edge"
-msgstr "Від краю"
-
-#: views/line-look.php:39
-msgid "Starts at"
-msgstr "Починається на"
-
-#: views/line-look.php:39
-msgid "Of the window's height, from the top."
-msgstr "Від висоти вікна, рахуючи згори."
-
-#: views/line-look.php:40
-msgid "Ends at"
-msgstr "Закінчується на"
-
-#: views/line-look.php:42
-msgid "Accent"
-msgstr "Акцент"
-
-#: views/line-look.php:42
-msgid "The part already read, the points passed and the marker."
-msgstr "Уже прочитана частина, пройдені точки й маркер."
-
-#: views/line-look.php:43
-msgid "Line width"
-msgstr "Товщина лінії"
-
-#: views/line-look.php:44
-msgid "Point size"
-msgstr "Розмір точок"
-
-#: views/line-look.php:47
-msgid "Marker"
-msgstr "Маркер"
-
-#: views/line-look.php:62
-msgid "Swing"
-msgstr "Гойдання"
-
-#: views/line-look.php:66
-msgid "How much the marker swings when the page scrolls. 0: not at all. Never for visitors who ask for less motion."
-msgstr "Наскільки маркер гойдається під час прокрутки. 0 — зовсім не гойдається. Для відвідувачів, які просять менше руху, — ніколи."
-
-#: views/line-look.php:70
-msgid "Names"
-msgstr "Назви"
-
-#: views/line-look.php:70
-msgid "Show a point's name on hover"
-msgstr "Показувати назву точки при наведенні"
-
-#: views/line-look.php:71
-msgid "Show the current section's name beside the marker"
-msgstr "Показувати назву поточного розділу біля маркера"
-
-#: views/line-page.php:16
-msgid "Scroll progress line"
-msgstr "Лінія прогресу прокрутки"
-
-#: views/line-page.php:22
+#: views/line-general.php:17
 msgid "Show the line on the site"
 msgstr "Показувати лінію на сайті"
 
-#: views/line-page.php:28
+#: views/line-general.php:21
+msgid "Pages"
+msgstr "Сторінки"
+
+#: views/line-general.php:24
+msgid "Show on"
+msgstr "Показувати"
+
+#: views/line-general.php:28
+msgid "All pages, or only the pages ticked. The line also needs at least two points on a page: without them it does not show."
+msgstr "Усі сторінки або лише позначені. Лінії також потрібні щонайменше дві точки на сторінці: без них її не видно."
+
+#: views/line-line.php:16
+msgid "Type"
+msgstr "Тип"
+
+#: views/line-line.php:19
+msgid "The line shows"
+msgstr "Лінія показує"
+
+#: views/line-line.php:24
+msgid "With points"
+msgstr "З точками"
+
+#: views/line-line.php:25
+msgid "Plain line"
+msgstr "Проста лінія"
+
+#: views/line-line.php:28
+msgid "With points: the page's sections on the line. Plain line: only how much of the page has been read; it can also go across the top."
+msgstr "З точками: розділи сторінки на лінії. Проста лінія: лише скільки сторінки прочитано; її можна поставити й угорі."
+
+#: views/line-line.php:33
+msgid "Place"
+msgstr "Розташування"
+
+#: views/line-line.php:41
+msgid "Left"
+msgstr "Ліворуч"
+
+#: views/line-line.php:42
+msgid "Right"
+msgstr "Праворуч"
+
+#: views/line-line.php:43
+msgid "Top"
+msgstr "Вгорі"
+
+#: views/line-line.php:47
+msgid "From the edge"
+msgstr "Від краю"
+
+#: views/line-line.php:48
+msgid "Starts at"
+msgstr "Починається на"
+
+#: views/line-line.php:48
+#: views/line-line.php:49
+msgid "Of the window's height, from the top."
+msgstr "Від висоти вікна, рахуючи згори."
+
+#: views/line-line.php:49
+msgid "Ends at"
+msgstr "Закінчується на"
+
+#: views/line-line.php:53
+msgid "Look"
+msgstr "Вигляд"
+
+#: views/line-line.php:55
+msgid "Line width"
+msgstr "Товщина лінії"
+
+#: views/line-line.php:56
+msgid "Point size"
+msgstr "Розмір точок"
+
+#: views/line-line.php:57
+msgid "Fade the ends"
+msgstr "Прозорі краї"
+
+#: views/line-line.php:57
+msgid "The line fades out towards both of its ends. Its points and the marker stay as they are."
+msgstr "Лінія плавно зникає до обох своїх кінців. Точки й маркер лишаються як є."
+
+#: views/line-line.php:60
+msgid "Accent"
+msgstr "Акцент"
+
+#: views/line-line.php:60
+msgid "The part already read, the points passed and the marker."
+msgstr "Уже прочитана частина, пройдені точки й маркер."
+
+#: views/line-marker.php:19
+msgid "Plumb"
+msgstr "Висок"
+
+#: views/line-marker.php:20
+msgid "Drop"
+msgstr "Крапля"
+
+#: views/line-marker.php:21
+msgid "Circle"
+msgstr "Коло"
+
+#: views/line-marker.php:22
+msgid "Arrow"
+msgstr "Стрілка"
+
+#: views/line-marker.php:23
+msgid "None"
+msgstr "Без маркера"
+
+#: views/line-marker.php:35
+msgid "Shape"
+msgstr "Форма"
+
+#: views/line-marker.php:36
+msgid "Size"
+msgstr "Розмір"
+
+#: views/line-marker.php:38
+msgid "Swing"
+msgstr "Гойдання"
+
+#: views/line-marker.php:42
+msgid "How much the marker swings when the page scrolls. 0: not at all. Never for visitors who ask for less motion."
+msgstr "Наскільки маркер гойдається під час прокрутки. 0 — зовсім не гойдається. Для відвідувачів, які просять менше руху, — ніколи."
+
+#: views/line-marker.php:50
+msgid "Names"
+msgstr "Назви"
+
+#: views/line-marker.php:52
+msgid "Show a point's name on hover"
+msgstr "Показувати назву точки при наведенні"
+
+#: views/line-marker.php:53
+msgid "Show the current section's name beside the marker"
+msgstr "Показувати назву поточного розділу біля маркера"
+
+#: views/line-marker.php:54
+#: views/line-phones.php:37
+msgid "Text size"
+msgstr "Розмір тексту"
+
+#: views/line-marker.php:54
+msgid "Of both names: on hover and beside the marker."
+msgstr "Обох назв: при наведенні й біля маркера."
+
+#: views/line-marker.php:60
+msgid "The line across the top has no marker."
+msgstr "Лінія вгорі не має маркера."
+
+#: views/line-page.php:21
+msgid "Scroll progress line"
+msgstr "Лінія прогресу прокрутки"
+
+#: views/line-page.php:26
+msgid "Line settings"
+msgstr "Налаштування лінії"
+
+#: views/line-page.php:34
 #: views/settings-page.php:63
 msgid "Save Changes"
 msgstr "Зберегти зміни"
 
-#: views/line-phone.php:16
+#: views/line-phones.php:16
 msgid "Narrow screens"
 msgstr "Вузькі екрани"
 
-#: views/line-phone.php:19
+#: views/line-phones.php:19
 msgid "Line from"
 msgstr "Лінія від"
 
-#: views/line-phone.php:23
-msgid "The window's width from which the line shows. Narrower windows (phones, tablets) get the bar."
-msgstr "Ширина вікна, з якої показується лінія. У вужчих вікнах (телефони, планшети) — панель."
+#: views/line-phones.php:23
+msgid "The window's width from which the line shows at the side. Narrower windows (phones, tablets) get the bar below; a plain line goes across the top."
+msgstr "Ширина вікна, від якої лінію видно збоку. У вужчих вікнах (телефони, планшети) — панель унизу; проста лінія переходить нагору."
 
-#: views/line-phone.php:26
+#: views/line-phones.php:30
 msgid "Bar"
 msgstr "Панель"
 
-#: views/line-phone.php:26
+#: views/line-phones.php:32
 msgid "Show a bar at the bottom: \"3/7 Section\", with all sections on a tap"
 msgstr "Показувати панель унизу: «3/7 Розділ», з усіма розділами за дотиком"
 
-#: views/line-phone.php:27
+#: views/line-phones.php:34
+#: views/line-tip.php:19
 msgid "Background"
 msgstr "Фон"
 
-#: views/line-phone.php:28
+#: views/line-phones.php:35
+#: views/line-tip.php:20
 msgid "Text"
 msgstr "Текст"
+
+#: views/line-phones.php:39
+msgid "Shadow"
+msgstr "Тінь"
+
+#: views/line-phones.php:44
+msgid "The line across the top shows on every screen."
+msgstr "Лінію вгорі видно на всіх екранах."
 
 #: views/line-point.php:19
 msgid "Name"
@@ -316,43 +471,47 @@ msgstr "Нижче"
 msgid "Remove the point"
 msgstr "Видалити точку"
 
-#: views/line-points.php:18
-msgid "Points"
-msgstr "Точки"
+#: views/line-points-list.php:24
+msgid "Add a point"
+msgstr "Додати точку"
 
-#: views/line-points.php:21
+#: views/line-points.php:17
+msgid "Found on the page"
+msgstr "Знайдені на сторінці"
+
+#: views/line-points.php:20
 msgid "Find points"
 msgstr "Знаходити точки"
 
-#: views/line-points.php:26
+#: views/line-points.php:25
 msgid "From the headings"
 msgstr "За заголовками"
 
-#: views/line-points.php:27
+#: views/line-points.php:26
 msgid "From the sections"
 msgstr "За розділами"
 
-#: views/line-points.php:28
+#: views/line-points.php:27
 msgid "Only the points below"
 msgstr "Лише точки нижче"
 
-#: views/line-points.php:33
+#: views/line-points.php:32
 msgid "Sections: elements with data-scroll-progress=\"Name\", and <section> elements with an id and a heading."
 msgstr "Розділи: елементи з data-scroll-progress=\"Назва\" і елементи <section> з id та заголовком."
 
-#: views/line-points.php:37
+#: views/line-points.php:36
 msgid "Headings"
 msgstr "Заголовки"
 
-#: views/line-points.php:44
+#: views/line-points.php:43
 msgid "H2 and H3"
 msgstr "H2 і H3"
 
-#: views/line-points.php:50
+#: views/line-points.php:49
 msgid "Look in"
 msgstr "Шукати в"
 
-#: views/line-points.php:54
+#: views/line-points.php:53
 msgid "A CSS selector, such as .entry-content. Empty: the page's <main>. Headers, footers, menus and sidebars are always left out."
 msgstr "CSS-селектор, наприклад .entry-content. Порожньо — <main> сторінки. Шапка, підвал, меню й бічні панелі завжди пропускаються."
 
@@ -360,95 +519,66 @@ msgstr "CSS-селектор, наприклад .entry-content. Порожнь�
 msgid "Your points"
 msgstr "Ваші точки"
 
-#: views/line-points.php:70
-msgid "Add a point"
-msgstr "Додати точку"
-
-#: views/line-points.php:71
+#: views/line-points.php:67
 msgid "Where it goes: an anchor on the page (#prices), or a link (/contact/ or https://…). Links are shown below the line."
 msgstr "Куди веде: якір на сторінці (#prices) або посилання (/contact/ чи https://…). Посилання стоять під лінією."
 
-#: views/line-points.php:76
+#: views/line-points.php:70
 msgid "Your points go"
 msgstr "Як ставити ваші точки"
 
-#: views/line-points.php:81
+#: views/line-points.php:75
 msgid "With the found ones"
 msgstr "Разом зі знайденими"
 
-#: views/line-points.php:82
+#: views/line-points.php:76
 msgid "Instead of them"
 msgstr "Замість них"
 
-#: views/line-points.php:88
+#: views/line-points.php:84
 msgid "On the line"
 msgstr "На лінії"
 
-#: views/line-points.php:93
+#: views/line-points.php:87
+msgid "Place the points"
+msgstr "Як розставити точки"
+
+#: views/line-points.php:92
 msgid "As on the page"
 msgstr "Як на сторінці"
 
-#: views/line-points.php:94
+#: views/line-points.php:93
 msgid "Evenly"
 msgstr "Рівномірно"
 
-#: views/line-points.php:97
+#: views/line-points.php:96
 msgid "As on the page: a point is as far down the line as its section is down the page."
 msgstr "Як на сторінці: точка стоїть на лінії так само низько, як її розділ на сторінці."
 
-#: views/line-preview.php:12
-#: views/line-preview.php:14
+#: views/line-preview.php:17
 #: views/preview-page.php:33
 msgid "Preview"
 msgstr "Перегляд"
 
-#: views/line-preview.php:16
-msgid "Desktop"
-msgstr "Комп'ютер"
+#: views/line-preview.php:18
+msgid "Device"
+msgstr "Пристрій"
 
-#: views/line-preview.php:17
-msgid "Phone"
-msgstr "Телефон"
-
-#: views/line-preview.php:21
+#: views/line-preview.php:25
 msgid "Preview of the line on a sample page"
 msgstr "Перегляд лінії на зразковій сторінці"
 
-#: views/line-preview.php:24
+#: views/line-preview.php:31
 msgid "A sample page, with the settings as they are now (not saved yet). Scroll it to see the line move. Your points show here only if their anchor is on the sample page."
 msgstr "Зразкова сторінка з налаштуваннями, як вони є зараз (ще не збережені). Прокрутіть її, щоб побачити рух лінії. Ваші точки видно тут, лише якщо їхній якір є на зразковій сторінці."
 
-#: views/line-where.php:16
-msgid "Where"
-msgstr "Де"
+#: views/line-tip.php:16
+msgid "Name on hover"
+msgstr "Назва при наведенні"
 
-#: views/line-where.php:19
-msgid "Show on"
-msgstr "Показувати"
-
-#: views/line-where.php:24
-msgid "Every page"
-msgstr "На всіх сторінках"
-
-#: views/line-where.php:25
-msgid "Single posts of these types"
-msgstr "На окремих записах цих типів"
-
-#: views/line-where.php:28
-msgid "The line also needs at least two points on the page: without them it does not show."
-msgstr "Лінії також потрібні щонайменше дві точки на сторінці: без них вона не показується."
-
-#: views/line-where.php:31
-msgid "Types"
-msgstr "Типи"
-
-#: views/line-where.php:36
-msgid "Never on"
-msgstr "Ніколи на"
-
-#: views/line-where.php:40
-msgid "IDs of posts or pages, separated by commas."
-msgstr "ID записів або сторінок через кому."
+#: views/line-tip.php:19
+msgid "Transparent, with no border: only the text."
+msgstr "Прозорий і без рамки — лише текст."
 
 #: views/preview-page.php:20
 msgid "Introduction"

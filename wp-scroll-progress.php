@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       WP Scroll Progress
  * Description:       A vertical scroll progress line at the edge of the screen: points for the page's sections, a marker that goes down as the page is read, and a bar with the current section on phones.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Relevant AS
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WP_SCROLL_PROGRESS_VERSION', '1.0.0' );
+define( 'WP_SCROLL_PROGRESS_VERSION', '1.1.0' );
 define( 'WP_SCROLL_PROGRESS_REPOSITORY', 'https://github.com/Andrusi4ka/WP-Scroll-Progress/' );
 define( 'WP_SCROLL_PROGRESS_FILE', __FILE__ );
 define( 'WP_SCROLL_PROGRESS_DIR', plugin_dir_path( __FILE__ ) );
@@ -44,6 +44,7 @@ require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-setting
 require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-sanitize.php';
 require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-frontend.php';
 require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-fields.php';
+require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-pages-field.php';
 require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-palette.php';
 require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-color-picker.php';
 require_once WP_SCROLL_PROGRESS_DIR . 'includes/class-wp-scroll-progress-line-page.php';

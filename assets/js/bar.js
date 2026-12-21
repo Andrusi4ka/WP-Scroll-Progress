@@ -18,10 +18,11 @@
 	}
 
 	function buildBar( config ) {
-		var bar = make( 'div', 'wpsp-bar' );
+		var bar = make( 'div', 'wpsp-bar' + ( config.bar_shadow ? '' : ' wpsp-bar--flat' ) );
 		bar.hidden = true;
-		bar.style.setProperty( '--wpsp-bar-bg', config.bar_bg );
-		bar.style.setProperty( '--wpsp-bar-text', config.bar_text );
+		[ [ 'bg', config.bar_bg ], [ 'text', config.bar_text ], [ 'size', config.bar_size + 'px' ], [ 'border', config.bar_border + 'px' ], [ 'border-color', config.bar_border_color ], [ 'radius', config.bar_radius + 'px' ] ].forEach( function ( v ) {
+			bar.style.setProperty( '--wpsp-bar-' + v[ 0 ], v[ 1 ] );
+		} );
 		var open = make( 'button', 'wpsp-bar__open', bar );
 		open.type = 'button';
 		open.setAttribute( 'aria-haspopup', 'dialog' );

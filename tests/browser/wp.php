@@ -6,6 +6,7 @@
  *   php wp.php <wp-load.php> cookies <host>  An administrator's login cookies (JSON), for an hour.
  *   php wp.php <wp-load.php> get             The line's saved settings (JSON; null: none).
  *   php wp.php <wp-load.php> put <file>      Saves them back from a file the "get" wrote.
+ *   php wp.php <wp-load.php> language [code] The plugin's language; with a code, sets it first.
  */
 
 if ( 'cli' !== PHP_SAPI || $argc < 3 ) {
@@ -34,4 +35,9 @@ if ( 'cookies' === $argv[2] ) {
 	} else {
 		update_option( 'wp_scroll_progress_line', $wpsp_saved );
 	}
+} elseif ( 'language' === $argv[2] ) {
+	if ( isset( $argv[3] ) ) {
+		update_option( WP_Scroll_Progress_Language::OPTION, $argv[3] );
+	}
+	echo WP_Scroll_Progress_Language::current();
 }

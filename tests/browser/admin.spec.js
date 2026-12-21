@@ -1,7 +1,8 @@
-// Scroll Progress → Line in the admin: the live preview follows the form and
-// keeps its place, rows that depend on another field, the list of points
-// typed by hand, the phone preview, saving, and the unsaved-changes question.
-// Logs in through wp.php (command line); the saved settings are put back.
+// Scroll Progress → Line in the admin: the menu of groups, the live preview
+// (follows the form, keeps its place, three devices), rows that depend on
+// another field, the pages picker, the points typed by hand, saving, and the
+// unsaved-changes question. Logs in through wp.php (command line); the saved
+// settings and the plugin's language are put back (English while it runs).
 const fs = require( 'fs' );
 const os = require( 'os' );
 const path = require( 'path' );
@@ -21,13 +22,24 @@ test.skip( ( { isMobile } ) => isMobile, 'the admin page, at a desktop size' );
 test.skip( ! fs.existsSync( WP_LOAD ), 'needs the site\'s wp-load.php (WP_SCROLL_PROGRESS_WP_LOAD)' );
 test.describe.configure( { mode: 'serial' } );
 
-let saved;
-test.beforeAll( () => {
+// Only where these tests run: a skipped project (the phone) must not put the
+// settings back while they run in another worker.
+let saved, language;
+test.beforeAll( ( {}, info ) => {
+	if ( info.project.use.isMobile ) {
+		return;
+	}
 	saved = path.join( os.tmpdir(), 'wpsp-line-' + process.pid + '.json' );
 	fs.writeFileSync( saved, wp( 'get' ) );
+	language = wp( 'language' ).trim();
+	wp( 'language', 'en' );
 } );
 test.afterAll( () => {
+	if ( ! saved ) {
+		return;
+	}
 	wp( 'put', saved );
+	wp( 'language', language );
 	fs.unlinkSync( saved );
 } );
 
@@ -55,11 +67,34 @@ async function open( page ) {
 	return errors;
 }
 
+// Shows a group of the menu (General, Points, Line, Marker, Phones).
+async function group( page, name ) {
+	await page.locator( `.wpsp-menu__item[data-group="${ name }"]` ).click();
+	await expect( page.locator( `#wpsp-group-${ name }` ) ).toBeVisible();
+}
+
+test( 'The menu shows one group at a time and remembers it', async ( { page } ) => {
+	await open( page );
+	await expect( page.locator( '.wpsp-section:visible' ) ).toHaveCount( 1 );
+	await expect( page.locator( '#wpsp-group-general' ) ).toBeVisible();
+	await group( page, 'marker' );
+	await expect( page.locator( '.wpsp-section:visible' ) ).toHaveCount( 1 );
+	await expect( page.locator( '.wpsp-menu__item[data-group="marker"]' ) ).toHaveAttribute( 'aria-current', 'true' );
+	await expect( page.locator( '.wpsp-menu__item[data-group="general"]' ) ).toHaveAttribute( 'aria-current', 'false' );
+	const loaded = fresh( page );
+	await page.reload();
+	await loaded;
+	await expect( page.locator( '#wpsp-group-marker' ) ).toBeVisible();
+	// The save button stays under the menu.
+	await expect( page.locator( '.wpsp-editor__main #submit' ) ).toBeVisible();
+} );
+
 test( 'The preview shows the line, follows a change and keeps its place', async ( { page } ) => {
 	const errors = await open( page );
 	expect( await preview( page ).locator( '.wpsp__point' ).count() ).toBe( 6 );
 	await preview( page ).evaluate( () => window.scrollTo( 0, 1500 ) );
 	await page.waitForTimeout( 300 );
+	await group( page, 'line' );
 	const loaded = fresh( page );
 	await page.locator( '.wpsp-segments__item', { hasText: 'Right' } ).click();
 	await loaded;
@@ -81,24 +116,152 @@ test( 'The preview shows the line, follows a change and keeps its place', async 
 
 test( 'Rows that depend on another field show only with it', async ( { page } ) => {
 	await open( page );
+	await group( page, 'points' );
 	const headings = page.locator( '[data-wpsp-when="source=headings"]' );
 	await expect( headings ).toBeVisible();
 	await page.selectOption( '#wpsp-source', 'none' );
 	await expect( headings ).toBeHidden();
 	await expect( page.locator( '[data-wpsp-when="source=headings|sections"]' ).first() ).toBeHidden();
+	await group( page, 'marker' );
 	await page.locator( '.wpsp-markers__item', { hasText: 'None' } ).click();
-	await expect( page.locator( '[data-wpsp-when="marker=plumb|drop|circle|arrow"]' ) ).toBeHidden();
-	await page.locator( '#wpsp-bar' ).uncheck();
-	await expect( page.locator( '[data-wpsp-when="bar=1"]' ).first() ).toBeHidden();
-	await expect( page.locator( '[data-wpsp-when="show_on=singular"]' ) ).toBeHidden();
-	await page.locator( '.wpsp-segments__item', { hasText: 'Single posts' } ).click();
-	await expect( page.locator( '[data-wpsp-when="show_on=singular"]' ) ).toBeVisible();
+	for ( const row of await page.locator( '[data-wpsp-when="marker=plumb|drop|circle|arrow"]' ).all() ) {
+		await expect( row ).toBeHidden();
+	}
 	// The marker tiles are drawn with the site's own shapes.
 	expect( await page.locator( '.wpsp-markers__tile svg' ).count() ).toBe( 4 );
+	await group( page, 'phones' );
+	await page.locator( '.wpsp-switch', { has: page.locator( '#wpsp-bar' ) } ).click();
+	await expect( page.locator( '#wpsp-bar' ) ).not.toBeChecked();
+	await expect( page.locator( '[data-wpsp-when="bar=1"]' ).first() ).toBeHidden();
+} );
+
+test( 'Line → Type: a plain line has no Points in the menu, and only it may go across the top', async ( { page } ) => {
+	await open( page );
+	const top = page.locator( '#wpsp-group-line .wpsp-segments__item', { hasText: /^Top$/ } );
+	const points = page.locator( '.wpsp-menu__item[data-group="points"]' );
+	await group( page, 'line' );
+	await expect( top ).toBeHidden();
+	await expect( points ).toBeVisible();
+	// No label over the sides: the block's title says it.
+	await expect( page.locator( '#wpsp-group-line .wpsp-field', { has: page.locator( 'input[value="left"]' ) } ).locator( '.wpsp-field__label' ) ).toHaveCount( 0 );
+
+	let loaded = fresh( page );
+	await page.locator( '.wpsp-segments__item', { hasText: 'Plain line' } ).click();
+	await loaded;
+	await expect( points ).toBeHidden();
+	expect( await preview( page ).locator( '.wpsp.wpsp--plain' ).count() ).toBe( 1 );
+	expect( await preview( page ).locator( '.wpsp__point' ).count() ).toBe( 0 );
+	await expect( page.locator( '#wpsp-offset' ) ).toBeVisible();
+	await expect( page.locator( '#wpsp-point-size' ) ).toBeHidden();
+	await group( page, 'marker' );
+	await expect( page.locator( '.wpsp-markers' ) ).toBeVisible();
+	await expect( page.locator( '#wpsp-tooltips' ) ).toBeHidden();
+
+	await group( page, 'line' );
+	loaded = fresh( page );
+	await top.click();
+	await loaded;
+	expect( await preview( page ).locator( '.wpsp.wpsp--top' ).count() ).toBe( 1 );
+	await expect( page.locator( '#wpsp-offset' ) ).toBeHidden();
+	await expect( page.locator( '#wpsp-line-width' ) ).toBeVisible();
+	await group( page, 'marker' );
+	await expect( page.locator( '.wpsp-markers' ) ).toBeHidden();
+	await expect( page.locator( '#wpsp-group-marker .wpsp-note' ) ).toBeVisible();
+	await group( page, 'phones' );
+	await expect( page.locator( '#wpsp-min-width' ) ).toBeHidden();
+	await expect( page.locator( '#wpsp-group-phones .wpsp-note' ) ).toBeVisible();
+
+	// Back to the line with points: Points again, no Top, the line at the left.
+	await group( page, 'line' );
+	loaded = fresh( page );
+	await page.locator( '.wpsp-segments__item', { hasText: 'With points' } ).click();
+	await loaded;
+	await expect( points ).toBeVisible();
+	await expect( top ).toBeHidden();
+	await expect( page.locator( '#wpsp-group-line input[value="left"]' ) ).toBeChecked();
+	await expect( page.locator( '#wpsp-offset' ) ).toBeVisible();
+	expect( await preview( page ).locator( '.wpsp.wpsp--left' ).count() ).toBe( 1 );
+} );
+
+test( 'A plain line saved, the page opens on General even if Points was open last', async ( { page } ) => {
+	await open( page );
+	await group( page, 'points' );
+	await group( page, 'line' );
+	await page.locator( '.wpsp-segments__item', { hasText: 'Plain line' } ).click();
+	await page.evaluate( () => localStorage.setItem( 'wpScrollProgressGroup', 'points' ) );
+	await page.locator( '#submit' ).click();
+	await expect( page.locator( '#setting-error-settings_updated' ) ).toBeVisible();
+	await expect( page.locator( '.wpsp-menu__item[data-group="points"]' ) ).toBeHidden();
+	await expect( page.locator( '#wpsp-group-general' ) ).toBeVisible();
+	await expect( page.locator( '#wpsp-group-points' ) ).toBeHidden();
+	// Back as it was for the tests after this one.
+	await group( page, 'line' );
+	await page.locator( '.wpsp-segments__item', { hasText: 'With points' } ).click();
+	await page.locator( '#submit' ).click();
+	await expect( page.locator( '#setting-error-settings_updated' ) ).toBeVisible();
+} );
+
+test( 'Marker and Phones: the size, the name on hover and the bar\'s border, shown only when they apply', async ( { page } ) => {
+	await open( page );
+	await group( page, 'marker' );
+	await expect( page.locator( '#wpsp-marker-size' ) ).toBeVisible();
+	await expect( page.locator( '#wpsp-text-size' ) ).toBeVisible();
+	const tip = page.locator( '#wpsp-group-marker .wpsp-block[data-wpsp-when="type=sections tooltips=1"]' );
+	await expect( tip ).toBeVisible();
+	// No border yet: no border color.
+	await expect( page.locator( '#wpsp-tip-border-color' ) ).toBeHidden();
+	await page.fill( '#wpsp-tip-border', '2' );
+	await page.locator( '#wpsp-tip-border' ).dispatchEvent( 'change' );
+	await expect( page.locator( '#wpsp-tip-border-color' ) ).toBeVisible();
+	await page.locator( '.wpsp-switch', { has: page.locator( '#wpsp-tooltips' ) } ).click();
+	await expect( tip ).toBeHidden();
+	// A smaller marker in the preview.
+	const loaded = fresh( page );
+	await page.fill( '#wpsp-marker-size', '16' );
+	await page.locator( '#wpsp-marker-size' ).dispatchEvent( 'change' );
+	await loaded;
+	expect( Math.round( ( await preview( page ).locator( '.wpsp__bob' ).boundingBox() ).width ) ).toBe( 16 );
+
+	await group( page, 'phones' );
+	for ( const id of [ '#wpsp-bar-size', '#wpsp-bar-border', '#wpsp-bar-radius', '#wpsp-bar-shadow' ] ) {
+		await expect( page.locator( id ) ).toBeVisible();
+	}
+	await expect( page.locator( '#wpsp-bar-border-color' ) ).toBeHidden();
+	await page.locator( '.wpsp-switch', { has: page.locator( '#wpsp-bar' ) } ).click();
+	await expect( page.locator( '#wpsp-bar-size' ) ).toBeHidden();
+	await expect( page.locator( '#wpsp-bar-shadow' ) ).toBeHidden();
+} );
+
+test( 'Pages: All, or the pages ticked; search; closes on Esc', async ( { page } ) => {
+	await open( page );
+	const toggle = page.locator( '.wpsp-pages__toggle' );
+	const panel = page.locator( '.wpsp-pages__panel' );
+	const all = page.locator( '.wpsp-pages__all' );
+	const first = page.locator( '.wpsp-pages__list input' ).first();
+	await expect( toggle ).toHaveText( 'All pages' );
+	await toggle.click();
+	await expect( panel ).toBeVisible();
+	await expect( toggle ).toHaveAttribute( 'aria-expanded', 'true' );
+	await expect( all ).toBeChecked();
+	const title = ( await page.locator( '.wpsp-pages__item label' ).first().textContent() ).trim();
+	await first.check();
+	await expect( all ).not.toBeChecked();
+	await expect( toggle ).toHaveText( title );
+	await all.check();
+	await expect( first ).not.toBeChecked();
+	await expect( toggle ).toHaveText( 'All pages' );
+	await page.fill( '.wpsp-pages__search', 'no page is called this' );
+	await expect( page.locator( '.wpsp-pages__list .wpsp-pages__item:visible' ) ).toHaveCount( 0 );
+	await expect( page.locator( '.wpsp-pages__item--all' ) ).toBeVisible();
+	await expect( page.locator( '.wpsp-pages__none' ) ).toBeVisible();
+	await page.keyboard.press( 'Escape' );
+	await expect( panel ).toBeHidden();
+	await expect( toggle ).toBeFocused();
 } );
 
 test( 'Points by hand: added, moved, removed, numbered in order; links below the line', async ( { page } ) => {
 	await open( page );
+	await group( page, 'points' );
 	const add = page.locator( '.wpsp-points__add' );
 	await add.click();
 	await expect( page.locator( '.wpsp-point__label' ).last() ).toBeFocused();
@@ -124,12 +287,20 @@ test( 'Points by hand: added, moved, removed, numbered in order; links below the
 	] );
 } );
 
-test( 'The phone preview: no line, the bar once a section is reached', async ( { page } ) => {
+test( 'Three devices: the phone has no line, the bar once a section is reached', async ( { page } ) => {
 	await open( page );
-	await page.locator( '[data-wpsp-mode="phone"]' ).click();
-	await expect( page.locator( '[data-wpsp-mode="phone"]' ) ).toHaveAttribute( 'aria-pressed', 'true' );
-	await page.waitForTimeout( 300 );
-	expect( await preview( page ).evaluate( () => window.innerWidth ) ).toBe( 390 );
+	const sizes = { desktop: 1280, tablet: 820, mobile: 390 };
+	for ( const device of [ 'tablet', 'mobile' ] ) {
+		await page.locator( `button[data-device="${ device }"]` ).click();
+		await expect( page.locator( `button[data-device="${ device }"]` ) ).toHaveAttribute( 'aria-pressed', 'true' );
+		await expect( page.locator( `img.wpsp-preview__device[data-device="${ device }"]` ) ).toBeVisible();
+		await expect( page.locator( '.wpsp-preview__device:visible' ) ).toHaveCount( 1 );
+		await page.waitForTimeout( 300 );
+		expect( await preview( page ).evaluate( () => window.innerWidth ) ).toBe( sizes[ device ] );
+	}
+	// The device drawn fits in the window.
+	const box = await page.locator( '.wpsp-preview__stage' ).boundingBox();
+	expect( box.height ).toBeLessThanOrEqual( 1000 );
 	expect( await preview( page ).locator( '.wpsp' ).isHidden() ).toBe( true );
 	await preview( page ).evaluate( () => window.scrollTo( 0, document.getElementById( 'services' ).offsetTop ) );
 	await expect( preview( page ).locator( '.wpsp-bar' ) ).toBeVisible();
@@ -138,18 +309,26 @@ test( 'The phone preview: no line, the bar once a section is reached', async ( {
 
 test( 'Saved as set; leaving with changes asks first', async ( { page } ) => {
 	await open( page );
+	await page.locator( '.wpsp-pages__toggle' ).click();
+	const first = page.locator( '.wpsp-pages__list input' ).first();
+	const id = Number( await first.getAttribute( 'value' ) );
+	await first.check();
+	await page.keyboard.press( 'Escape' );
+	await group( page, 'line' );
 	await page.locator( '.wpsp-segments__item', { hasText: 'Right' } ).click();
-	await page.fill( '#wpsp-exclude', '7, 7, x, 12' );
+	await group( page, 'points' );
 	await page.locator( '.wpsp-points__add' ).click();
 	await page.locator( '.wpsp-point__label' ).last().fill( 'Contact' );
 	await page.locator( '.wpsp-point__target' ).last().fill( '/contact/' );
 	await page.locator( '#submit' ).click();
 	await expect( page.locator( '#setting-error-settings_updated' ) ).toBeVisible();
 	const now = JSON.parse( wp( 'get' ) );
-	expect( [ now.side, now.exclude, now.points ] ).toEqual( [ 'right', [ 7, 12 ], [ { label: 'Contact', target: '/contact/' } ] ] );
-	await expect( page.locator( '#wpsp-exclude' ) ).toHaveValue( '7, 12' );
+	expect( [ now.side, now.pages, now.points ] ).toEqual( [ 'right', [ id ], [ { label: 'Contact', target: '/contact/' } ] ] );
+	await expect( page.locator( '#wpsp-group-points' ) ).toBeVisible();
+	await expect( page.locator( `.wpsp-pages__list input[value="${ id }"]` ) ).toBeChecked();
 
 	// Not saved yet: the browser asks.
+	await group( page, 'line' );
 	await page.fill( '#wpsp-offset', '50' );
 	let asked = false;
 	page.on( 'dialog', ( dialog ) => {
@@ -174,6 +353,8 @@ test( 'Settings → Language: the plugin in Ukrainian, then back in English', as
 		await open( page );
 		await expect( page.locator( '.wpsp-line h1' ) ).toHaveText( 'Лінія прогресу прокрутки' );
 		await expect( page.locator( '.wpsp-points__add' ) ).toHaveText( 'Додати точку' );
+		await expect( page.locator( '.wpsp-menu__item[data-group="general"]' ) ).toHaveText( 'Загальне' );
+		await expect( page.locator( '.wpsp-pages__item--all' ) ).toHaveText( 'Усі сторінки' );
 		expect( await preview( page ).locator( 'main h2' ).first().textContent() ).toBe( 'Вступ' );
 	} finally {
 		await choose( 'en' );

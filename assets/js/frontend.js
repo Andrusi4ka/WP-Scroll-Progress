@@ -1,7 +1,8 @@
 /**
- * WP Scroll Progress: starts the line on the page. Finds the points
- * (points.js); with at least two, puts up the line (line.js) on wide screens
- * and the bar (bar.js) on narrow ones, and follows the scroll.
+ * WP Scroll Progress: starts the line on the page. The line with points:
+ * finds them (points.js); with at least two, puts up the line (line.js) on
+ * wide screens and the bar (bar.js) on narrow ones, and follows the scroll.
+ * The plain line (no points; at the side or across the top): progress.js.
  *
  * A section is the current one once its top has gone up past 45% of the
  * window; its "stop" is the scroll at which that happens.
@@ -95,7 +96,8 @@
 		return measure;
 	}
 
-	function watchSize( measure ) {
+	// Calls measure() once a frame at most when the window or the page changes size.
+	api.watchSize = function ( measure ) {
 		var again = false;
 		function later() {
 			if ( ! again ) {
@@ -115,23 +117,34 @@
 		if ( window.ResizeObserver ) {
 			new window.ResizeObserver( later ).observe( document.body );
 		}
-	}
+	};
 
-	function watchWidth( line, bar ) {
-		var wide = window.matchMedia( '(min-width: ' + config.min_width + 'px)' );
-		function apply() {
-			line.root.hidden = ! wide.matches;
-			bar.show( ! wide.matches && !! config.bar );
+	// Calls apply( wide ) now and whenever the window crosses "min_width".
+	api.onWide = function ( settings, apply ) {
+		var wide = window.matchMedia( '(min-width: ' + settings.min_width + 'px)' );
+		function call() {
+			apply( wide.matches );
 		}
 		if ( wide.addEventListener ) {
-			wide.addEventListener( 'change', apply );
+			wide.addEventListener( 'change', call );
 		} else {
-			wide.addListener( apply );
+			wide.addListener( call );
 		}
-		apply();
+		call();
+	};
+
+	function watchWidth( line, bar ) {
+		api.onWide( config, function ( wide ) {
+			line.root.hidden = ! wide;
+			bar.show( ! wide && !! config.bar );
+		} );
 	}
 
 	function start() {
+		if ( config.type === 'plain' ) {
+			api.startProgress( config, still );
+			return;
+		}
 		var points = api.findPoints( config );
 		if ( ! hasEnough( points ) ) {
 			return;
@@ -144,7 +157,7 @@
 		var swing = still || ! config.swing || config.marker === 'none' ? null : new api.Swing( config.swing, line.turn );
 		var measure = follow( line, bar, swing, page );
 		watchWidth( line, bar );
-		watchSize( measure );
+		api.watchSize( measure );
 		measure();
 		document.documentElement.classList.add( 'has-wpsp' );
 	}

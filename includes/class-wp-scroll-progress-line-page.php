@@ -37,6 +37,23 @@ class WP_Scroll_Progress_Line_Page {
 	}
 
 	/**
+	 * The menu's groups, in order: name => [ title, dashicon, shown only while
+	 * (as data-wpsp-when; '': always) ]. Each one's fields: views/line-{name}.php.
+	 *
+	 * @return array
+	 */
+	public static function groups() {
+		return array(
+			'general' => array( __( 'General', 'wp-scroll-progress' ), 'dashicons-admin-generic', '' ),
+			'line'    => array( __( 'Line', 'wp-scroll-progress' ), 'dashicons-admin-appearance', '' ),
+			// Only the line with points has points.
+			'points'  => array( __( 'Points', 'wp-scroll-progress' ), 'dashicons-marker', 'type=sections' ),
+			'marker'  => array( __( 'Marker', 'wp-scroll-progress' ), 'dashicons-location', '' ),
+			'phones'  => array( __( 'Phones', 'wp-scroll-progress' ), 'dashicons-smartphone', '' ),
+		);
+	}
+
+	/**
 	 * @return string Who may save the Line page.
 	 */
 	public static function capability() {
@@ -55,6 +72,7 @@ class WP_Scroll_Progress_Line_Page {
 		// marker.js draws the marker tiles, as the site draws the marker.
 		$marker = wp_scroll_progress_enqueue_script( 'marker' );
 		wp_scroll_progress_enqueue_script( 'line-page', array( 'jquery', 'jquery-ui-sortable', $marker ) );
+		wp_scroll_progress_enqueue_script( 'pages-field' );
 		$preview = wp_scroll_progress_enqueue_script( 'preview' );
 		wp_localize_script(
 			$preview,

@@ -15,6 +15,12 @@ if ( 0 !== strpos( $wpsp_remote, '127.' ) && '::1' !== $wpsp_remote ) {
 
 require dirname( __DIR__, 5 ) . '/wp-load.php';
 
+// In English whatever the plugin's language on this site: the tests read its texts.
+add_filter( 'pre_option_' . WP_Scroll_Progress_Language::OPTION, function () {
+	return 'en';
+} );
+unload_textdomain( 'wp-scroll-progress' );
+
 $wpsp_cases = require __DIR__ . '/cases.php';
 $wpsp_name  = isset( $_GET['case'] ) ? sanitize_key( wp_unslash( $_GET['case'] ) ) : 'default'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a test page.
 $wpsp_case  = isset( $wpsp_cases[ $wpsp_name ] ) ? $wpsp_cases[ $wpsp_name ] : array();

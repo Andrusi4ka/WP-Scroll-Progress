@@ -23,6 +23,10 @@ class WP_Scroll_Progress_Sanitize {
 		foreach ( WP_Scroll_Progress_Settings::fields() as $name => $field ) {
 			$clean[ $name ] = array_key_exists( $name, $input ) ? self::value( $input[ $name ], $field ) : $field['default'];
 		}
+		// Only the plain line goes across the top: the line with points has no room for them there.
+		if ( 'top' === $clean['side'] && 'plain' !== $clean['type'] ) {
+			$clean['side'] = 'left';
+		}
 		return $clean;
 	}
 
@@ -47,29 +51,10 @@ class WP_Scroll_Progress_Sanitize {
 				return self::selector( $value );
 			case 'points':
 				return self::points( $value );
-			case 'types':
-				return self::types( $value );
 			case 'ids':
 				return self::ids( $value );
 		}
 		return $field['default'];
-	}
-
-	/**
-	 * Post types the line may go on: only public ones that exist.
-	 *
-	 * @param mixed $value Posted: names.
-	 * @return string[]
-	 */
-	public static function types( $value ) {
-		$public = get_post_types( array( 'public' => true ) );
-		$clean  = array();
-		foreach ( is_array( $value ) ? $value : array() as $type ) {
-			if ( is_string( $type ) && isset( $public[ $type ] ) && ! in_array( $type, $clean, true ) ) {
-				$clean[] = $type;
-			}
-		}
-		return $clean;
 	}
 
 	/**

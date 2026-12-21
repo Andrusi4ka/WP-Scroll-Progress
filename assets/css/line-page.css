@@ -1,78 +1,350 @@
-/* WP Scroll Progress: Scroll Progress → Line (settings and live preview). */
+/* WP Scroll Progress: Scroll Progress → Line, drawn as Relevant Slider's
+   settings: the menu (a quarter), the chosen group beside it (a quarter),
+   the preview in the other half; its colors and controls. */
 
-.wpsp-line__layout {
+.wpsp-admin {
+	--wpsp-accent: #2271b1;
+}
+
+/* Sized by the box, not the window. */
+.wpsp-line {
+	container-type: inline-size;
+}
+
+.wpsp-editor {
 	display: grid;
-	grid-template-columns: minmax(420px, 600px) minmax(0, 1fr);
-	gap: 24px;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
+	gap: 16px;
 	align-items: start;
 	margin-top: 16px;
 }
 
-@media (max-width: 1180px) {
-	.wpsp-line__layout {
+.wpsp-editor__main,
+.wpsp-editor__pane {
+	min-width: 0;
+}
+
+.wpsp-editor__main {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+/* In view while the settings scroll (below the admin bar). */
+.wpsp-editor__preview {
+	position: sticky;
+	top: 46px;
+	min-width: 0;
+}
+
+/* Narrower: the two settings columns, the preview under them. */
+@container (max-width: 1000px) {
+	.wpsp-editor {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.wpsp-editor__preview {
+		position: static;
+		grid-column: 1 / -1;
+	}
+}
+
+@container (max-width: 560px) {
+	.wpsp-editor {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
-/* Cards. */
-.wpsp-card {
-	margin: 0 0 16px;
-	padding: 4px 20px 8px;
+/* The menu: one item per group. */
+.wpsp-menu {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.wpsp-menu__item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
 	background: #fff;
+	color: #1d2327;
+	font: inherit;
+	font-weight: 600;
+	text-align: left;
+	cursor: pointer;
+}
+
+.wpsp-menu__item[hidden] {
+	display: none;
+}
+
+.wpsp-menu__item .dashicons {
+	color: #646970;
+}
+
+/* Chevron at the end: the group opens to the right. */
+.wpsp-menu__item::after {
+	content: "\f345";
+	margin-left: auto;
+	font: normal 16px/1 dashicons;
+	color: #a7aaad;
+}
+
+.wpsp-menu__item:hover {
+	border-color: var(--wpsp-accent);
+	color: var(--wpsp-accent);
+}
+
+.wpsp-menu__item[aria-current="true"] {
+	border-color: var(--wpsp-accent);
+	background: #f0f6fc;
+	color: var(--wpsp-accent);
+	box-shadow: inset 3px 0 0 var(--wpsp-accent);
+}
+
+.wpsp-menu__item[aria-current="true"] .dashicons,
+.wpsp-menu__item[aria-current="true"]::after {
+	color: var(--wpsp-accent);
+}
+
+.wpsp-menu__item:focus-visible {
+	outline: 2px solid var(--wpsp-accent);
+	outline-offset: 1px;
+}
+
+.wpsp-editor__main .button-primary {
+	align-self: flex-start;
+}
+
+/* A group: its fields in grey cards. */
+.wpsp-section {
+	min-width: 0;
+	margin: 0;
+	padding: 12px 16px 16px;
 	border: 1px solid #dcdcde;
 	border-radius: 4px;
+	background: #fff;
 }
 
-.wpsp-card__title {
-	margin: 14px 0 6px;
-	font-size: 15px;
+.wpsp-section[hidden] {
+	display: none;
 }
 
-/* A row: label, control, help. */
+.wpsp-section legend {
+	padding: 0 6px;
+	font-weight: 600;
+}
+
+.wpsp-block {
+	margin-top: 8px;
+	padding: 12px;
+	border: 1px solid #e4e4e4;
+	border-radius: 6px;
+	background: #f2f2f2;
+}
+
+.wpsp-block:first-of-type {
+	margin-top: 4px;
+}
+
+.wpsp-block[hidden],
+.wpsp-note[hidden] {
+	display: none;
+}
+
+/* Instead of a group's fields when none apply (the line across the top has no marker). */
+.wpsp-note {
+	margin: 4px 0 0;
+	padding: 12px;
+	border: 1px solid #e4e4e4;
+	border-radius: 6px;
+	background: #f2f2f2;
+	color: #646970;
+}
+
+.wpsp-subheading {
+	margin: 0 0 10px;
+	color: #646970;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+/* A row: its label (and help) over the control. */
 .wpsp-field {
-	display: grid;
-	grid-template-columns: 150px minmax(0, 1fr);
-	gap: 8px 16px;
-	align-items: start;
-	padding: 10px 0;
+	margin: 0 0 14px;
+}
+
+.wpsp-field:last-child {
+	margin-bottom: 0;
 }
 
 .wpsp-field[hidden] {
 	display: none;
 }
 
+.wpsp-field__head {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 4px;
+}
+
 .wpsp-field__label {
-	padding-top: 6px;
-	font-weight: 600;
+	font-weight: 500;
 }
 
-.wpsp-field__help {
-	margin: 6px 0 0;
-	color: #646970;
-	font-size: 12px;
-}
-
-.wpsp-field__control .regular-text {
-	width: 100%;
-	max-width: 25em;
-}
-
-/* On/off. */
-.wpsp-toggle {
-	display: inline-flex;
-	gap: 8px;
-	align-items: flex-start;
-	padding-top: 6px;
-}
-
-.wpsp-toggle input {
-	margin-top: 2px;
-}
-
-/* Buttons side by side, one on. */
-.wpsp-segments {
-	display: inline-flex;
+/* A switch (or the hand list) and its help icon side by side. */
+.wpsp-field__control {
+	display: flex;
 	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.wpsp-field__control > :first-child {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.wpsp-field__control > input[type="hidden"]:first-child + .wpsp-switch {
+	flex: 1 1 auto;
+}
+
+.wpsp-field__control select,
+.wpsp-text {
+	width: 100%;
+	max-width: none;
+}
+
+/* Help behind an "i". */
+.wpsp-tip {
+	position: relative;
+	display: inline-flex;
+	flex: 0 0 auto !important;
+	color: #a7aaad;
+	cursor: help;
+}
+
+.wpsp-tip .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+.wpsp-tip:hover,
+.wpsp-tip:focus-visible {
+	color: var(--wpsp-accent);
+	outline: none;
+}
+
+.wpsp-tip::after {
+	content: attr(data-tip);
+	position: absolute;
+	top: calc(100% + 6px);
+	right: -8px;
+	z-index: 20;
+	width: max-content;
+	max-width: 240px;
+	padding: 8px 10px;
+	border-radius: 4px;
+	background: #1d2327;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.45;
+	white-space: normal;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.1s;
+	pointer-events: none;
+}
+
+.wpsp-field__head .wpsp-tip::after {
+	right: auto;
+	left: -8px;
+}
+
+.wpsp-tip:hover::after,
+.wpsp-tip:focus-visible::after {
+	opacity: 1;
+	visibility: visible;
+}
+
+/* Switches instead of checkboxes. */
+.wpsp-switch {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	cursor: pointer;
+}
+
+.wpsp-admin .wpsp-switch input[type="checkbox"] {
+	position: relative;
+	flex: 0 0 auto;
+	width: 36px;
+	height: 20px;
+	margin: 0;
+	border: 0;
+	border-radius: 10px;
+	background: #c3c4c7;
+	box-shadow: none;
+	appearance: none;
+	transition: background-color 0.15s;
+	cursor: pointer;
+}
+
+/* The knob; also over WordPress's tick on checked boxes. */
+.wpsp-admin .wpsp-switch input[type="checkbox"]::before,
+.wpsp-admin .wpsp-switch input[type="checkbox"]:checked::before {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	float: none;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+	transition: transform 0.15s;
+}
+
+.wpsp-admin .wpsp-switch input[type="checkbox"]:checked {
+	background: var(--wpsp-accent);
+}
+
+.wpsp-admin .wpsp-switch input[type="checkbox"]:checked::before {
+	transform: translateX(16px);
+}
+
+.wpsp-admin .wpsp-switch input[type="checkbox"]:focus-visible {
+	outline: 2px solid var(--wpsp-accent);
+	outline-offset: 2px;
+}
+
+/* Buttons side by side (radios), as Relevant Slider's. */
+.wpsp-segments,
+.wpsp-segmented {
+	display: flex;
+	gap: 4px;
+	padding: 3px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #f6f7f7;
+}
+
+.wpsp-segments__item {
+	position: relative;
+	flex: 1 1 0;
+	min-width: 0;
 }
 
 .wpsp-segments__item input {
@@ -80,72 +352,91 @@
 	opacity: 0;
 }
 
-.wpsp-segments__item span {
+.wpsp-segments__item span,
+.wpsp-segmented__btn {
 	display: block;
-	padding: 5px 12px;
-	border: 1px solid #8c8f94;
-	background: #fff;
+	padding: 6px 8px;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	background: none;
+	color: #50575e;
+	font: inherit;
+	text-align: center;
 	cursor: pointer;
 }
 
-.wpsp-segments__item + .wpsp-segments__item span {
-	margin-left: -1px;
+/* Three in a narrow column (Progress → Type): each on one line. */
+.wpsp-segments__item span {
+	padding-right: 4px;
+	padding-left: 4px;
+	white-space: nowrap;
 }
 
-.wpsp-segments__item:first-child span {
-	border-radius: 4px 0 0 4px;
+.wpsp-segments__item span:hover,
+.wpsp-segmented__btn:hover {
+	color: #1d2327;
 }
 
-.wpsp-segments__item:last-child span {
-	border-radius: 0 4px 4px 0;
+.wpsp-segments__item input:checked + span,
+.wpsp-segmented__btn[aria-pressed="true"] {
+	border-color: var(--wpsp-accent);
+	background: #fff;
+	color: var(--wpsp-accent);
+	font-weight: 600;
 }
 
-.wpsp-segments__item input:checked + span {
-	position: relative;
-	border-color: var(--wp-admin-theme-color, #2271b1);
-	background: var(--wp-admin-theme-color, #2271b1);
-	color: #fff;
+.wpsp-segments__item input:focus-visible + span,
+.wpsp-segmented__btn:focus-visible {
+	outline: 2px solid var(--wpsp-accent);
+	outline-offset: 1px;
 }
 
-.wpsp-segments__item input:focus-visible + span {
-	position: relative;
-	outline: 2px solid var(--wp-admin-theme-color, #2271b1);
-	outline-offset: 2px;
-}
-
-/* A slider and its number. */
+/* A slider beside its number. */
 .wpsp-number {
 	display: flex;
-	gap: 10px;
 	align-items: center;
+	gap: 12px;
 }
 
 .wpsp-number input[type="range"] {
-	flex: 0 1 220px;
+	flex: 1 1 auto;
 	min-width: 0;
+	margin: 0;
+	accent-color: var(--wpsp-accent);
+	cursor: pointer;
 }
 
 .wpsp-number input[type="number"] {
+	flex: 0 0 72px;
 	width: 72px;
 }
 
 .wpsp-number__unit {
+	flex: 0 0 auto;
 	color: #646970;
 }
 
-/* Post types. */
-.wpsp-checks {
+/* Two colors side by side. */
+.wpsp-colors {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 6px 18px;
-	padding-top: 6px;
+	gap: 0 24px;
+}
+
+.wpsp-colors .wpsp-field {
+	margin-bottom: 0;
+}
+
+/* Rows after the colors (Border, Text size): the same gap as between rows. */
+.wpsp-colors:not(:last-child) {
+	margin-bottom: 14px;
 }
 
 /* Marker tiles. */
 .wpsp-markers {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px;
+	gap: 6px;
 }
 
 .wpsp-markers__item {
@@ -162,68 +453,105 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 64px;
-	height: 56px;
-	border: 1px solid #c3c4c7;
-	border-radius: 4px;
+	width: 52px;
+	height: 48px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
 	background: #fff;
 	color: #1d2327;
 }
 
 .wpsp-markers__tile svg {
-	width: 21px;
-	height: 28px;
+	width: 18px;
+	height: 24px;
 	fill: currentColor;
 }
 
 .wpsp-markers__tile[data-wpsp-marker="none"]::before {
 	content: "";
-	width: 22px;
+	width: 18px;
 	border-top: 2px solid #a7aaad;
 }
 
 .wpsp-markers__name {
 	display: block;
-	margin-top: 4px;
-	font-size: 12px;
+	margin-top: 3px;
+	font-size: 11px;
 	text-align: center;
 }
 
 .wpsp-markers__item input:checked + .wpsp-markers__tile {
-	border-color: var(--wp-admin-theme-color, #2271b1);
-	box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #2271b1);
-	color: var(--wp-admin-theme-color, #2271b1);
+	border-color: var(--wpsp-accent);
+	box-shadow: 0 0 0 1px var(--wpsp-accent);
+	color: var(--wpsp-accent);
 }
 
 .wpsp-markers__item input:focus-visible + .wpsp-markers__tile {
-	outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+	outline: 2px solid var(--wpsp-accent);
 	outline-offset: 2px;
 }
 
 /* Points typed by hand. */
 .wpsp-points {
-	margin: 0 0 10px;
+	margin: 0 0 8px;
 	padding: 0;
 	list-style: none;
 }
 
 .wpsp-points:empty {
-	margin: 0;
+	display: none;
 }
 
 .wpsp-point {
-	display: flex;
-	gap: 6px;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+	gap: 4px 6px;
 	align-items: center;
 	margin: 0 0 6px;
-	padding: 4px;
+	padding: 6px;
 	border: 1px solid #dcdcde;
-	border-radius: 4px;
-	background: #f6f7f7;
+	border-radius: 6px;
+	background: #fff;
+}
+
+/* Name over where it goes, in the narrow column. */
+.wpsp-point__label {
+	grid-column: 2;
+	grid-row: 1;
+}
+
+.wpsp-point__target {
+	grid-column: 2;
+	grid-row: 2;
+}
+
+.wpsp-point__handle {
+	grid-row: 1 / span 2;
+	color: #8c8f94;
+	cursor: move;
+}
+
+.wpsp-point .button-link {
+	grid-row: 1 / span 2;
+	color: #50575e;
+	text-decoration: none;
+}
+
+.wpsp-point .button-link:hover {
+	color: var(--wpsp-accent);
+}
+
+.wpsp-point .wpsp-point__remove:hover {
+	color: #b32d2e;
+}
+
+.wpsp-point:first-child [data-wpsp-move="-1"],
+.wpsp-point:last-child [data-wpsp-move="1"] {
+	visibility: hidden;
 }
 
 .wpsp-point.ui-sortable-helper {
-	box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .wpsp-point.ui-sortable-placeholder {
@@ -232,87 +560,196 @@
 	background: transparent;
 }
 
-.wpsp-point__handle {
-	color: #8c8f94;
-	cursor: move;
+/* Add a point: across the list, in the plugin's color, a dashed "empty row". */
+.wpsp-admin .button.wpsp-points__add {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	width: 100%;
+	min-height: 38px;
+	padding: 0 12px;
+	border: 1px dashed var(--wpsp-accent);
+	border-radius: 6px;
+	background: #f0f6fc;
+	color: var(--wpsp-accent);
+	font-weight: 600;
+	box-shadow: none;
+	transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 
-.wpsp-point__label {
-	flex: 1 1 40%;
-	min-width: 0;
+.wpsp-admin .button.wpsp-points__add:hover {
+	border-style: solid;
+	background: var(--wpsp-accent);
+	color: #fff;
 }
 
-.wpsp-point__target {
-	flex: 1 1 50%;
-	min-width: 0;
+.wpsp-admin .button.wpsp-points__add:focus-visible {
+	outline: 2px solid var(--wpsp-accent);
+	outline-offset: 2px;
+	box-shadow: none;
 }
 
-.wpsp-point .button-link {
-	color: #50575e;
-	text-decoration: none;
+.wpsp-admin .button.wpsp-points__add:disabled {
+	border-color: #c3c4c7;
+	background: #f6f7f7 !important;
+	color: #a7aaad !important;
 }
 
-.wpsp-point .button-link:hover {
-	color: var(--wp-admin-theme-color, #2271b1);
+.wpsp-admin .button.wpsp-points__add .dashicons {
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	font-size: 18px;
+	line-height: 1;
 }
 
-.wpsp-point__remove:hover {
-	color: #b32d2e !important;
+/* General → Pages: the drop-down with boxes. */
+.wpsp-pages {
+	position: relative;
 }
 
-.wpsp-point:first-child [data-wpsp-move="-1"],
-.wpsp-point:last-child [data-wpsp-move="1"] {
-	visibility: hidden;
-}
-
-/* The preview. */
-.wpsp-preview {
-	position: sticky;
-	top: 46px;
-	padding: 4px 16px 12px;
+.wpsp-pages__toggle {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	min-height: 30px;
+	padding: 0 8px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
 	background: #fff;
+	color: #2c3338;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.wpsp-pages__toggle::after {
+	content: "\f140";
+	margin-left: auto;
+	font: normal 20px/1 dashicons;
+	color: #50575e;
+}
+
+.wpsp-pages__toggle:focus-visible,
+.wpsp-pages__toggle[aria-expanded="true"] {
+	border-color: var(--wpsp-accent);
+	box-shadow: 0 0 0 1px var(--wpsp-accent);
+	outline: none;
+}
+
+.wpsp-pages__summary {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.wpsp-pages__panel {
+	position: absolute;
+	top: calc(100% + 4px);
+	right: 0;
+	left: 0;
+	z-index: 30;
+	padding: 8px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.wpsp-pages__panel[hidden] {
+	display: none;
+}
+
+.wpsp-pages__search {
+	width: 100%;
+	margin-bottom: 6px;
+}
+
+.wpsp-pages__list {
+	max-height: 260px;
+	margin: 0;
+	overflow-y: auto;
+}
+
+.wpsp-pages__item {
+	margin: 0;
+}
+
+.wpsp-pages__item[hidden] {
+	display: none;
+}
+
+.wpsp-pages__item label,
+label.wpsp-pages__item {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+	padding: 5px 8px;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.wpsp-pages__item label:hover,
+label.wpsp-pages__item:hover {
+	background: #f0f6fc;
+}
+
+.wpsp-pages__item input {
+	margin-top: 1px;
+}
+
+.wpsp-pages__item--all {
+	margin-bottom: 4px;
+	border-bottom: 1px solid #f0f0f1;
+	font-weight: 600;
+}
+
+.wpsp-pages__none {
+	margin: 6px 8px;
+	color: #646970;
+}
+
+/* The preview: bar, the page in the device's drawing, a note. */
+.wpsp-preview {
+	padding: 12px 16px 16px;
 	border: 1px solid #dcdcde;
 	border-radius: 4px;
+	background: #f6f7f7;
 }
 
-.wpsp-preview__head {
+.wpsp-preview__bar {
 	display: flex;
-	gap: 12px;
+	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
-	margin: 10px 0 12px;
+	gap: 8px 12px;
+	margin-bottom: 12px;
 }
 
 .wpsp-preview__title {
-	margin: 0;
-	font-size: 15px;
+	font-weight: 600;
 }
 
-.wpsp-preview__modes {
-	display: flex;
-	gap: 6px;
+.wpsp-preview__devices .wpsp-segmented__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 4px 8px;
 }
 
-.wpsp-preview__modes .dashicons {
-	margin-top: 4px;
-	font-size: 16px;
+.wpsp-preview__devices .dashicons {
 	width: 16px;
 	height: 16px;
-}
-
-.wpsp-preview__modes [aria-pressed="true"] {
-	border-color: var(--wp-admin-theme-color, #2271b1);
-	background: #f0f6fc;
-	color: var(--wp-admin-theme-color, #2271b1);
+	font-size: 16px;
 }
 
 .wpsp-preview__stage {
 	position: relative;
 	overflow: hidden;
-	background: #f0f0f1;
-	border-radius: 4px;
 }
 
+/* Drawn at the device's screen size, scaled down to the column (preview.js). */
 .wpsp-preview__frame {
 	position: absolute;
 	top: 0;
@@ -322,8 +759,26 @@
 	transform-origin: 0 0;
 }
 
-.wpsp-preview__stage .wpsp-preview__frame {
-	box-shadow: 0 0 0 1px #c3c4c7;
+/* The device's drawing over the page: its camera or bar over the page as on a
+   real one; clicks go through. */
+.wpsp-preview__device {
+	position: absolute;
+	top: 0;
+	z-index: 1;
+	display: block;
+	max-width: none;
+	pointer-events: none;
+	user-select: none;
+}
+
+.wpsp-preview__device[hidden] {
+	display: none;
+}
+
+.wpsp-preview__note {
+	margin: 12px 0 0;
+	color: #646970;
+	font-size: 12px;
 }
 
 .wpsp-preview__status:empty {
@@ -331,5 +786,12 @@
 }
 
 .wpsp-preview__status {
+	margin: 8px 0 0;
 	color: #b32d2e;
+}
+
+/* The list and its Add button, as one control beside the help. */
+.wpsp-points-box {
+	flex: 1 1 0 !important;
+	min-width: 0;
 }
